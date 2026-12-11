@@ -1,0 +1,26 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+headless = true
+
+[theme]
+base = "light"
+primaryColor = "#9B4527"
+backgroundColor = "#FAF6F5"
+secondaryBackgroundColor = "#EEE8F8"
+textColor = "#242140"
+font = "sans serif"
+baseFontSize = 20
+paddingTop = "2.65rem"
+baseRadius = "1rem"
+buttonRadius = "0.75rem"
+borderColor = "#E3D9E9"
+orangeTextColor = "#9B4527"
+headingFontSizes = ["32px", "1.65rem", "1.25rem"]
+headingFontWeights = [800, 730, 680]
+dataframeHeaderBackgroundColor = "#EEE8F8"
+dataframeBorderColor = "#97858E"
