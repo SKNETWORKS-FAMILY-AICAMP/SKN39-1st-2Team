@@ -6,11 +6,11 @@ import pandas as pd
 import streamlit as st
 
 from database import load_data
-from ui_components import field_details, filter_choice, match_choice, match_text, show_table, sort_rows, source_link
+from ui_components import field_details, filter_bar, filter_choice, match_choice, match_text, show_table, sort_rows, source_link
 from vehicles import keyword_input
 
 REFERENCE_URL = "https://www.kidi.or.kr/user/nd93727.do"
-# KIDI 2026-01-01 own-damage base rates, with 20% deductible and 200만원 surcharge threshold.
+# 보험개발원 2026년 1월 1일 자기차량손해 기본요율 · 자기부담률 20%, 할증 기준 200만원
 BASE_RATES = {
     "초소형": ("1.545", "small"), "소형 A": ("1.545", "small"),
     "소형 B": ("1.372", "medium"), "중형": ("1.350", "medium"),
@@ -18,7 +18,7 @@ BASE_RATES = {
     "다인승 1종": ("1.579", "van"),
     "다인승 2종 (7~8인승)": ("0.862", "van"), "다인승 2종 (9~10인승)": ("0.836", "van"),
 }
-# 2026 reference premiums in KRW at the coverage limits shown in the calculator.
+# 계산기 표시 담보 한도 기준 2026년 참조 순보험료 · 원 단위
 COVERAGES = ("대인배상Ⅰ", "대인배상Ⅱ", "대물배상", "자기신체사고", "무보험상해")
 OTHER_PREMIUMS = {
     "초소형": (187530, 340610, 386700, 14840, 18260),
@@ -31,7 +31,7 @@ OTHER_PREMIUMS = {
     "다인승 2종 (7~8인승)": (158770, 296340, 472980, 10520, 18020),
     "다인승 2종 (9~10인승)": (158050, 290310, 444340, 7560, 23960),
 }
-# 2024 age endorsement. Values are per mille in the order liability II, property, own damage, injury/uninsured.
+# 2024년 최연소 운전자 연령 특약 · 대인배상Ⅱ, 대물배상, 자차, 자기신체·무보험 순의 천분율
 DRIVER_AGE_RATES = {
     0: ((1661, 1471, 1442, 1526), (1817, 1399, 1464, 1408)),
     21: ((1516, 1470, 1441, 1452), (1573, 1398, 1446, 1389)),
@@ -42,7 +42,7 @@ DRIVER_AGE_RATES = {
     43: ((735, 784, 812, 862), (853, 856, 871, 973)),
     48: ((734, 783, 811, 861), (842, 852, 870, 972)),
 }
-# 2026 named insured age factors, per mille. Each pair is liability I and all other coverage.
+# 2026년 기명피보험자 연령 계수 · 대인배상Ⅰ과 기타 담보의 천분율
 POLICYHOLDER_AGE_RATES = {
     0: ((2897, 1256), (2183, 1092)), 21: ((1605, 1093), (1703, 1126)),
     24: ((1262, 1031), (1255, 1141)), 26: ((1076, 998), (1056, 1024)),
@@ -55,6 +55,7 @@ POLICYHOLDER_AGE_RATES = {
     64: ((1167, 1263), (1352, 1370)), 70: ((1341, 1437), (1446, 1550)),
     73: ((1431, 1553), (1708, 1680)), 76: ((1460, 1669), (1345, 1615)),
 }
+# 차량군별 최초 등록 후 경과 연수 계수
 YEAR_RATES = {
     "small": (100, 113, 130, 150, 170, 200, 240, 300, 300),
     "medium": (100, 117, 130, 150, 175, 210, 250, 300, 350),
@@ -63,11 +64,13 @@ YEAR_RATES = {
 }
 
 
+# 차량 정보와 연령 계수를 적용한 담보별 참조 순보험료 산출
 def estimate_reference_premiums(
     value_krw: int, grade: int, youngest_age: int, policyholder_age: int, years_old: int, rate_class: str,
 ) -> dict[str, int]:
     base_rate, group = BASE_RATES[rate_class]
     is_van = group == "van"
+    # 차량모델 등급 구간별 자차 계수 계산
     grade_rate = 210 - 10 * grade if grade <= 6 else 180 - 5 * grade
     year_rate = YEAR_RATES[group][min(years_old, 8)]
     driver_band = max(band for band in DRIVER_AGE_RATES if youngest_age >= band)
@@ -75,10 +78,12 @@ def estimate_reference_premiums(
     policyholder_band = max(band for band in POLICYHOLDER_AGE_RATES if policyholder_age >= band)
     mandatory, other = POLICYHOLDER_AGE_RATES[policyholder_band][is_van]
 
+    # 보험가입금액 기준 자차 보험료와 나머지 기본 담보 보험료 구성
     base_own_damage = Decimal(value_krw) * Decimal(base_rate) * grade_rate * year_rate / 100**3
     base_premiums = (*OTHER_PREMIUMS[rate_class], base_own_damage)
     driver_factors = (1000, liability, property_damage, injury, injury, own_damage)
     insured_factors = (mandatory, other, other, other, other, other)
+    # 연령 계수 적용 후 담보별 원 단위 반올림
     return {
         label: int((Decimal(base) * driver * insured / 1000**2).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
         for label, base, driver, insured in zip(
@@ -87,6 +92,7 @@ def estimate_reference_premiums(
     }
 
 
+# DB 차종 표기에 대응하는 참조요율 차종 후보 선택
 def reference_classes(database_class: str) -> list[str]:
     by_prefix = {
         "초소형": ["초소형"], "소형A": ["소형 A"], "소형B": ["소형 B"], "중형": ["중형"],
@@ -99,6 +105,7 @@ def reference_classes(database_class: str) -> list[str]:
     return next((choices for prefix, choices in by_prefix.items() if normalized.startswith(prefix)), list(BASE_RATES))
 
 
+# 차량 등급 상세 정보와 보험료 계산 입력·결과 표시
 def show_estimate(row: pd.Series) -> None:
     st.subheader(f"{row['maker']} {row['model']}", anchor=False)
     field_details(row, {"grade": "차량모델 등급", "vehicle_class": "DB 차종", "release_date": "출시 기준", "remarks": "비고"})
@@ -143,18 +150,17 @@ def show_estimate(row: pd.Series) -> None:
     source_link(REFERENCE_URL, "보험개발원 참조 순보험요율")
 
 
+# 차량 키워드·제조사·차종별 보험등급 검색
 def insurance_search() -> None:
     data = load_data("insurance").set_index("id")
-    keyword = keyword_input("insurance")
-    data = match_text(data, keyword, ["maker", "model", "vehicle_class"])
-    maker_col, type_col = st.columns(2)
-    with maker_col:
+    with filter_bar():
+        keyword = keyword_input("insurance")
+        data = match_text(data, keyword, ["maker", "model", "vehicle_class"])
         maker = filter_choice("제조사", data["maker"], "insurance_maker")
-    data = match_choice(data, "maker", maker)
-    with type_col:
+        data = match_choice(data, "maker", maker)
         category = filter_choice("차종", data["vehicle_class"], "insurance_class")
-    data = match_choice(data, "vehicle_class", category)
-    data, column, ascending = sort_rows(data, {"차량모델 등급": "grade", "모델명": "model"}, "insurance")
+        data = match_choice(data, "vehicle_class", category)
+        data, column, ascending = sort_rows(data, {"차량모델 등급": "grade", "모델명": "model"}, "insurance")
     st.caption("등급이 높을수록 같은 조건에서 자차 등급요율이 낮아집니다.")
     show_table(
         data, {"maker": "제조사", "model": "모델", "vehicle_class": "차종", "grade": "차량모델 등급", "release_date": "출시 기준"},

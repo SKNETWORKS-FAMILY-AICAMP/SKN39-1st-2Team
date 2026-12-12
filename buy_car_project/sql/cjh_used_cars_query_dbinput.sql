@@ -1,4 +1,8 @@
--- 중고차 DB 생성 (다나와 기준)
+
+
+SET autocommit = 0;
+
+-- 중고차 DB 생성
 
 create TABLE used_cars_tbl (
     used_idx       int auto_increment NOT NULL,
@@ -24,11 +28,7 @@ create TABLE used_cars_tbl (
 ) ENGINE = InnoDB DEFAULT CHARACTER SET = utf8;
 
 
-
-
-
-
-
+-- 차량 제조사명 변경
 -- (예시) 쌍용(KGM) -> KG모빌리티로 변경 (all_cars 테이블에 맞추기)
 
 select REPLACE(maker, '쌍용(KGM)', 'KG모빌리티')
@@ -41,14 +41,11 @@ WHERE maker LIKE '%쌍용(KGM)%';
 
 
 
-
 rollback;
-
 
 
 commit;
 
-SET autocommit = 0;
 
 
 

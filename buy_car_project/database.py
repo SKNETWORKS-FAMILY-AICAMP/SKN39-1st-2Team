@@ -27,6 +27,7 @@ class IihsRatingsUnavailable(DatabaseError):
     pass
 
 
+# 화면별 읽기 전용 쿼리와 데이터 필드 매핑
 QUERIES = {
     "counts": """
         SELECT COUNT(DISTINCT brand) AS makers, COUNT(DISTINCT brand, model) AS models,
@@ -100,6 +101,19 @@ QUERIES = {
         FROM carsdb.iihs_safety_ratings
         ORDER BY id
     """,
+    "kncap": """
+        SELECT assessment_id AS id, assessment_year AS rating_year, brand AS maker, model, source_title,
+               overall_grade, overall_score_reported, crash_percent, road_user_percent, crash_prevention_percent,
+               crash_stars, road_user_stars, crash_prevention_stars, source_url
+        FROM carsdb.kncap_official_assessments
+        ORDER BY assessment_year DESC, brand, model, assessment_id
+    """,
+    "used_models": """
+        SELECT DISTINCT maker, model_name AS model
+        FROM carsdb.used_cars_tbl
+        WHERE maker IS NOT NULL AND model_name IS NOT NULL
+        ORDER BY maker, model_name
+    """,
     "hotspot_years": """
         SELECT DISTINCT stat_year AS year FROM safetydb.traffic_accident_hotspots ORDER BY 1 DESC
     """,
@@ -124,6 +138,7 @@ QUERIES = {
     """,
 }
 
+# 신차 모델에 연결된 트림·기본 품목·선택품목 조회
 MODEL_DETAILS = {
     "trims": """
         SELECT trim_pk, id, label, price, basedOn AS parent, colors, evSubsidyNational AS subsidy
@@ -140,6 +155,7 @@ MODEL_DETAILS = {
 }
 
 
+# 실행 환경의 MySQL 설정 우선 적용과 접속 값 검증
 def mysql_settings() -> dict:
     file_values = dotenv_values(ENV_FILE, encoding="utf-8-sig", interpolate=False)
     settings = {
@@ -166,6 +182,7 @@ def connection():
             autocommit=True,
         ) as client:
             with client.cursor() as cursor:
+                # 세션 암호화 상태 확인 후 읽기 전용 조회 사용
                 cursor.execute("SHOW SESSION STATUS LIKE 'Ssl_cipher'")
                 tls_status = cursor.fetchone()
                 if not tls_status or not tls_status[1]:
@@ -176,6 +193,7 @@ def connection():
         raise DatabaseError("MySQL 데이터를 불러오지 못했습니다. 접속 설정과 DB 상태를 확인해 주세요.") from error
 
 
+# 쿼리 결과와 커서의 컬럼명을 데이터프레임으로 변환
 def query(cursor, sql: str, parameters: tuple = ()) -> pd.DataFrame:
     cursor.execute(sql, parameters)
     return pd.DataFrame.from_records(
@@ -183,6 +201,7 @@ def query(cursor, sql: str, parameters: tuple = ()) -> pd.DataFrame:
     )
 
 
+# 자료 조회 결과의 5분 캐시와 테이블 부재 시 대체 처리
 @st.cache_data(ttl=300, show_spinner=False)
 def load_data(dataset: str, parameters: tuple = ()) -> pd.DataFrame:
     with connection() as cursor:
@@ -192,13 +211,20 @@ def load_data(dataset: str, parameters: tuple = ()) -> pd.DataFrame:
             if error.args[0] == ER.NO_SUCH_TABLE:
                 if dataset == "counts":
                     return query(cursor, QUERIES["counts_without_catalog"])
+                if dataset == "body_types":
+                    return pd.DataFrame(columns=["maker", "model", "body_type"])
                 if dataset == "new":
                     raise NewCarCatalogUnavailable("신차 카탈로그를 조회할 수 없습니다.") from error
                 if dataset == "iihs":
                     raise IihsRatingsUnavailable("IIHS 안전등급 자료를 조회할 수 없습니다.") from error
+                if dataset == "kncap":
+                    raise DatabaseError("KNCAP 평가 자료를 조회할 수 없습니다.") from error
+                if dataset == "used_models":
+                    return pd.DataFrame(columns=["maker", "model"])
             raise
 
 
+# 모델 ID 기준 상세 자료 일괄 조회
 @st.cache_data(ttl=300, show_spinner=False)
 def load_model_details(model_id: str) -> dict[str, pd.DataFrame]:
     with connection() as cursor:

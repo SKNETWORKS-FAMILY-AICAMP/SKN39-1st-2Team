@@ -5,10 +5,14 @@ from math import ceil
 
 import pandas as pd
 import streamlit as st
+from streamlit.delta_generator import DeltaGenerator
 
+# 공통 필터의 전체 항목과 기본 너비
 ALL = "전체"
+FILTER_WIDTH = 145
 
 
+# 공통 버튼의 색상·상태와 로고 버튼의 표시 방식 적용
 def apply_button_styles() -> None:
     st.html("""
     <style>
@@ -44,15 +48,58 @@ def apply_button_styles() -> None:
         [data-testid="stMain"] button[data-variant^="pills"] {
             border-radius: 0.25rem;
         }
+        .st-key-site_brand {
+            overflow: clip;
+        }
+        .st-key-site_logo {
+            position: relative;
+        }
+        .st-key-site_logo img {
+            aspect-ratio: 3 / 1;
+        }
+        .st-key-site_logo [data-testid="stElementToolbar"] {
+            display: none;
+        }
+        .st-key-site_logo_home {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .st-key-site_logo_home [data-testid="stButton"],
+        .st-key-site_logo_home button {
+            height: 100%;
+        }
+        [data-testid="stMain"] .st-key-site_logo_home button[data-testid="stBaseButton-tertiary"] {
+            min-height: 0;
+            padding: 0;
+            border: 0;
+
+            &:focus-visible {
+                outline-offset: -2px;
+            }
+        }
+        .st-key-site_logo_home [data-testid="stMarkdownContainer"] {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
     </style>
     """)
 
 
+def filter_bar() -> DeltaGenerator:
+    return st.container(horizontal=True, vertical_alignment="bottom", gap="xsmall")
+
+
+# 누락값을 제외한 선택 항목 구성과 다중 표기 분리
 def filter_choice(label: str, data: pd.Series, key: str, *, multiple_labels: bool = False) -> str:
     values = data.dropna().astype(str)
     if multiple_labels:
         values = values.str.split(" / ").explode()
-    return st.selectbox(label, [ALL, *sorted(set(values) - {"", ALL})], key=key)
+    return st.selectbox(label, [ALL, *sorted(set(values) - {"", ALL})], key=key, width=FILTER_WIDTH)
 
 
 def match_choice(data: pd.DataFrame, column: str, value: str, *, multiple_labels: bool = False) -> pd.DataFrame:
@@ -63,6 +110,7 @@ def match_choice(data: pd.DataFrame, column: str, value: str, *, multiple_labels
     return data[data[column].eq(value)]
 
 
+# 여러 필드에 걸쳐 입력한 모든 검색어가 포함된 행 선택
 def match_text(data: pd.DataFrame, text: str, fields: list[str]) -> pd.DataFrame:
     terms = text.casefold().split()
     if not terms or data.empty:
@@ -77,17 +125,15 @@ def match_text(data: pd.DataFrame, text: str, fields: list[str]) -> pd.DataFrame
     return data
 
 
+# 선택한 기준과 방향에 따른 안정 정렬 및 누락값 하단 배치
 def sort_rows(
     data: pd.DataFrame, choices: dict[str, str], key: str, *, ascending: bool = False,
 ) -> tuple[pd.DataFrame, str, bool]:
-    by, direction = st.columns([2, 3], vertical_alignment="bottom")
-    with by:
-        label = st.selectbox("정렬 기준", list(choices), key=f"{key}_sort")
-    with direction:
-        order = st.segmented_control(
-            "정렬 방향", ["오름차순", "내림차순"], default="오름차순" if ascending else "내림차순",
-            required=True, key=f"{key}_direction",
-        )
+    label = st.selectbox("정렬 기준", list(choices), key=f"{key}_sort", width=FILTER_WIDTH)
+    order = st.segmented_control(
+        "정렬 방향", ["오름차순", "내림차순"], default="오름차순" if ascending else "내림차순",
+        required=True, key=f"{key}_direction",
+    )
     column = choices[label]
     asc = order == "오름차순"
     return data.sort_values(column, ascending=asc, kind="stable", na_position="last"), column, asc
@@ -97,6 +143,7 @@ def page_slice(data: pd.DataFrame, key: str, *, size: int) -> pd.DataFrame:
     pages = ceil(len(data) / size)
     if pages <= 1:
         return data
+    # 자료 구분과 총 페이지 수에 따른 페이지 번호 저장
     state_key = f"{key}_page_{pages}"
     controls = st.columns([2, 1, 1], vertical_alignment="center")
     controls[0].caption(f"{st.session_state.get(state_key, 1)} / {pages} 페이지")
@@ -116,6 +163,7 @@ def step_page(key: str, step: int) -> None:
     st.session_state[key] = st.session_state.get(key, 1) + step
 
 
+# 유효한 값이 있는 상세 항목만 표시
 def field_details(row: pd.Series, fields: dict[str, str]) -> None:
     for field, label in fields.items():
         value = row[field]
@@ -133,19 +181,27 @@ def integer_columns(data: pd.DataFrame) -> dict:
     return {column: st.column_config.NumberColumn(format="%.0f") for column in data.select_dtypes(include="number")}
 
 
+# 검색 결과와 행별 상세 보기 동작을 제공하는 공통 표
 def show_table(
     data: pd.DataFrame, labels: dict[str, str], key: str, detail: Callable[[pd.Series], None],
     *, view_help: str, sort_column: str = "", ascending: bool = False, unit: str = "건",
     row_action: tuple[str, Callable[[pd.Series], None]] | None = None,
+    number_formats: dict[str, str] | None = None,
 ) -> None:
     if data.empty:
         st.info("선택한 조건에 맞는 자료가 없어요.")
         return
 
-    st.caption(f"{len(data):,}{unit} · View를 누르면 {view_help}")
+    # View 안내와 전체 결과 수를 같은 줄의 별도 상자로 표시
+    with st.container(horizontal=True, wrap=False, vertical_alignment="center", gap="xsmall"):
+        with st.container(border=True):
+            st.markdown(f"**View를 누르면 {view_help}**")
+        with st.container(width="content", border=True):
+            st.caption(f"{len(data):,}{unit}")
     visible = page_slice(data, key, size=100)
     view_key, selected_key = f"{key}_view", f"{key}_selected_id"
 
+    # 현재 페이지 기준 클릭 위치를 원본 행으로 변환
     def clicked_row(widget_key: str) -> pd.Series | None:
         click = st.session_state.get(widget_key)
         if click and 0 <= click["row"] < len(visible):
@@ -157,6 +213,7 @@ def show_table(
         if row is not None:
             st.session_state[selected_key] = row.name
 
+    # 필터에 남아 있는 선택 행의 상세 정보만 표시
     selected = st.session_state.get(selected_key)
     if selected in data.index:
         table_slot, detail_slot = st.columns([3, 2], gap="medium")
@@ -175,8 +232,9 @@ def show_table(
     table.insert(0, "상세 보기", "View")
     config = {
         **integer_columns(table),
+        **{labels[field]: st.column_config.NumberColumn(format=fmt) for field, fmt in (number_formats or {}).items()},
         "상세 보기": st.column_config.ButtonColumn(
-            "상세 보기", type="secondary", pinned=True, on_click=select_detail, key=view_key,
+            "상세 보기", type="primary", pinned=True, on_click=select_detail, key=view_key,
         ),
     }
     if row_action is not None:
@@ -192,6 +250,7 @@ def show_table(
             labels[field], type="secondary", pinned=True, on_click=run_action, key=action_key,
         )
     styled = table
+    # 수치 정렬 열의 상대 순위에 따른 셀 강조
     if sort_column in labels and pd.api.types.is_numeric_dtype(data[sort_column]):
         label = labels[sort_column]
         strength = data[sort_column].rank(method="dense", pct=True, ascending=not ascending)
