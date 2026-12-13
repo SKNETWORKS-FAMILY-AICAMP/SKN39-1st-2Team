@@ -24,8 +24,7 @@
       "safety_region",
       "traffic_accident_hotspots",
       "safety_hotspot_region",
-      "traffic_safety_index",
-      "vehicle_safety_assessments"
+      "traffic_safety_index"
     ],
     "relationshipIds": [
       "fk_specs_model",
@@ -51,8 +50,7 @@
       "newcar_models_options.idx_option_trim_pk",
       "traffic_accident_hotspots.idx_hotspot_region_year",
       "safety_hotspot_region.idx_safety_hotspot_reporting_region",
-      "traffic_safety_index.idx_safety_index_region_year",
-      "vehicle_safety_assessments.idx_assessment_model"
+      "traffic_safety_index.idx_safety_index_region_year"
     ],
     "memoIds": [
       "lookup_relationships"
@@ -581,47 +579,6 @@
           "x": 1840,
           "y": 615,
           "zIndex": 15,
-          "widthName": 360,
-          "widthLogicalName": 60,
-          "widthComment": 210,
-          "color": ""
-        }
-      },
-      "vehicle_safety_assessments": {
-        "id": "vehicle_safety_assessments",
-        "name": "vehicle_safety_assessments",
-        "comment": "차량안전평가와 차체 형태",
-        "groupId": "safetydb",
-        "columnIds": [
-          "vehicle_safety_assessments.assessment_year",
-          "vehicle_safety_assessments.brand",
-          "vehicle_safety_assessments.model",
-          "vehicle_safety_assessments.powertrain",
-          "vehicle_safety_assessments.body_type",
-          "vehicle_safety_assessments.overall_grade",
-          "vehicle_safety_assessments.overall_score",
-          "vehicle_safety_assessments.crash_score",
-          "vehicle_safety_assessments.road_user_score",
-          "vehicle_safety_assessments.crash_prevention_score",
-          "vehicle_safety_assessments.source_url"
-        ],
-        "seqColumnIds": [
-          "vehicle_safety_assessments.assessment_year",
-          "vehicle_safety_assessments.brand",
-          "vehicle_safety_assessments.model",
-          "vehicle_safety_assessments.powertrain",
-          "vehicle_safety_assessments.body_type",
-          "vehicle_safety_assessments.overall_grade",
-          "vehicle_safety_assessments.overall_score",
-          "vehicle_safety_assessments.crash_score",
-          "vehicle_safety_assessments.road_user_score",
-          "vehicle_safety_assessments.crash_prevention_score",
-          "vehicle_safety_assessments.source_url"
-        ],
-        "ui": {
-          "x": 1410,
-          "y": 660,
-          "zIndex": 16,
           "widthName": 360,
           "widthLogicalName": 60,
           "widthComment": 210,
@@ -2975,193 +2932,6 @@
           "widthComment": 120,
           "widthDomain": 60
         }
-      },
-      "vehicle_safety_assessments.assessment_year": {
-        "id": "vehicle_safety_assessments.assessment_year",
-        "tableId": "vehicle_safety_assessments",
-        "name": "assessment_year",
-        "dataType": "smallint unsigned",
-        "default": "",
-        "comment": "",
-        "options": 10,
-        "ui": {
-          "keys": 1,
-          "widthName": 132,
-          "widthDataType": 148,
-          "widthDefault": 55,
-          "widthComment": 120,
-          "widthDomain": 60
-        }
-      },
-      "vehicle_safety_assessments.brand": {
-        "id": "vehicle_safety_assessments.brand",
-        "tableId": "vehicle_safety_assessments",
-        "name": "brand",
-        "dataType": "varchar(80)",
-        "default": "",
-        "comment": "",
-        "options": 10,
-        "ui": {
-          "keys": 1,
-          "widthName": 75,
-          "widthDataType": 100,
-          "widthDefault": 55,
-          "widthComment": 120,
-          "widthDomain": 60
-        }
-      },
-      "vehicle_safety_assessments.model": {
-        "id": "vehicle_safety_assessments.model",
-        "tableId": "vehicle_safety_assessments",
-        "name": "model",
-        "dataType": "varchar(120)",
-        "default": "",
-        "comment": "",
-        "options": 10,
-        "ui": {
-          "keys": 1,
-          "widthName": 75,
-          "widthDataType": 108,
-          "widthDefault": 55,
-          "widthComment": 120,
-          "widthDomain": 60
-        }
-      },
-      "vehicle_safety_assessments.powertrain": {
-        "id": "vehicle_safety_assessments.powertrain",
-        "tableId": "vehicle_safety_assessments",
-        "name": "powertrain",
-        "dataType": "varchar(24)",
-        "default": "",
-        "comment": "",
-        "options": 10,
-        "ui": {
-          "keys": 1,
-          "widthName": 92,
-          "widthDataType": 100,
-          "widthDefault": 55,
-          "widthComment": 120,
-          "widthDomain": 60
-        }
-      },
-      "vehicle_safety_assessments.body_type": {
-        "id": "vehicle_safety_assessments.body_type",
-        "tableId": "vehicle_safety_assessments",
-        "name": "body_type",
-        "dataType": "varchar(16)",
-        "default": "",
-        "comment": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 84,
-          "widthDataType": 100,
-          "widthDefault": 55,
-          "widthComment": 120,
-          "widthDomain": 60
-        }
-      },
-      "vehicle_safety_assessments.overall_grade": {
-        "id": "vehicle_safety_assessments.overall_grade",
-        "tableId": "vehicle_safety_assessments",
-        "name": "overall_grade",
-        "dataType": "tinyint unsigned",
-        "default": "",
-        "comment": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 116,
-          "widthDataType": 140,
-          "widthDefault": 55,
-          "widthComment": 120,
-          "widthDomain": 60
-        }
-      },
-      "vehicle_safety_assessments.overall_score": {
-        "id": "vehicle_safety_assessments.overall_score",
-        "tableId": "vehicle_safety_assessments",
-        "name": "overall_score",
-        "dataType": "decimal(5,1)",
-        "default": "",
-        "comment": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 116,
-          "widthDataType": 108,
-          "widthDefault": 55,
-          "widthComment": 120,
-          "widthDomain": 60
-        }
-      },
-      "vehicle_safety_assessments.crash_score": {
-        "id": "vehicle_safety_assessments.crash_score",
-        "tableId": "vehicle_safety_assessments",
-        "name": "crash_score",
-        "dataType": "decimal(6,3)",
-        "default": "",
-        "comment": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 100,
-          "widthDataType": 108,
-          "widthDefault": 55,
-          "widthComment": 120,
-          "widthDomain": 60
-        }
-      },
-      "vehicle_safety_assessments.road_user_score": {
-        "id": "vehicle_safety_assessments.road_user_score",
-        "tableId": "vehicle_safety_assessments",
-        "name": "road_user_score",
-        "dataType": "decimal(6,3)",
-        "default": "",
-        "comment": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 132,
-          "widthDataType": 108,
-          "widthDefault": 55,
-          "widthComment": 120,
-          "widthDomain": 60
-        }
-      },
-      "vehicle_safety_assessments.crash_prevention_score": {
-        "id": "vehicle_safety_assessments.crash_prevention_score",
-        "tableId": "vehicle_safety_assessments",
-        "name": "crash_prevention_score",
-        "dataType": "decimal(6,3)",
-        "default": "",
-        "comment": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 188,
-          "widthDataType": 108,
-          "widthDefault": 55,
-          "widthComment": 120,
-          "widthDomain": 60
-        }
-      },
-      "vehicle_safety_assessments.source_url": {
-        "id": "vehicle_safety_assessments.source_url",
-        "tableId": "vehicle_safety_assessments",
-        "name": "source_url",
-        "dataType": "varchar(500)",
-        "default": "",
-        "comment": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 92,
-          "widthDataType": 108,
-          "widthDefault": 55,
-          "widthComment": 120,
-          "widthDomain": 60
-        }
       }
     },
     "relationshipEntities": {
@@ -3578,22 +3348,6 @@
           "traffic_safety_index.idx_safety_index_region_year.stat_year"
         ],
         "unique": false
-      },
-      "vehicle_safety_assessments.idx_assessment_model": {
-        "id": "vehicle_safety_assessments.idx_assessment_model",
-        "name": "idx_assessment_model",
-        "tableId": "vehicle_safety_assessments",
-        "indexColumnIds": [
-          "vehicle_safety_assessments.idx_assessment_model.brand",
-          "vehicle_safety_assessments.idx_assessment_model.model",
-          "vehicle_safety_assessments.idx_assessment_model.assessment_year"
-        ],
-        "seqIndexColumnIds": [
-          "vehicle_safety_assessments.idx_assessment_model.brand",
-          "vehicle_safety_assessments.idx_assessment_model.model",
-          "vehicle_safety_assessments.idx_assessment_model.assessment_year"
-        ],
-        "unique": false
       }
     },
     "indexColumnEntities": {
@@ -3722,30 +3476,12 @@
         "indexId": "traffic_safety_index.idx_safety_index_region_year",
         "columnId": "traffic_safety_index.stat_year",
         "orderType": 1
-      },
-      "vehicle_safety_assessments.idx_assessment_model.brand": {
-        "id": "vehicle_safety_assessments.idx_assessment_model.brand",
-        "indexId": "vehicle_safety_assessments.idx_assessment_model",
-        "columnId": "vehicle_safety_assessments.brand",
-        "orderType": 1
-      },
-      "vehicle_safety_assessments.idx_assessment_model.model": {
-        "id": "vehicle_safety_assessments.idx_assessment_model.model",
-        "indexId": "vehicle_safety_assessments.idx_assessment_model",
-        "columnId": "vehicle_safety_assessments.model",
-        "orderType": 1
-      },
-      "vehicle_safety_assessments.idx_assessment_model.assessment_year": {
-        "id": "vehicle_safety_assessments.idx_assessment_model.assessment_year",
-        "indexId": "vehicle_safety_assessments.idx_assessment_model",
-        "columnId": "vehicle_safety_assessments.assessment_year",
-        "orderType": 1
       }
     },
     "memoEntities": {
       "lookup_relationships": {
         "id": "lookup_relationships",
-        "value": "화면 조회에서 연결하는 관계\n\n• 중고차 ↔ 기준 차량: 제조사·모델명 일치\n• IIHS ↔ 차량: 브랜드·모델명 매칭\n• 차량안전평가 ↔ 차량: 제조사·모델명으로 차체 형태 조회",
+        "value": "화면 조회에서 연결하는 관계\n\n• 중고차 ↔ 기준 차량: 제조사·모델명 일치\n• IIHS ↔ 차량: 브랜드·모델명 매칭",
         "groupId": "carsdb",
         "ui": {
           "x": 920,

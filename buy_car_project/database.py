@@ -91,11 +91,6 @@ QUERIES = {
         WHERE grade IS NOT NULL
         ORDER BY grade DESC, maker, model_name, id
     """,
-    "body_types": """
-        SELECT DISTINCT brand AS maker, model, body_type
-        FROM safetydb.vehicle_safety_assessments
-        WHERE body_type IS NOT NULL AND body_type <> ''
-    """,
     "iihs": """
         SELECT id, vehicle_type, model_name AS model, award, detail_url
         FROM carsdb.iihs_safety_ratings
@@ -106,7 +101,7 @@ QUERIES = {
                overall_grade, overall_score_reported, crash_percent, road_user_percent, crash_prevention_percent,
                crash_stars, road_user_stars, crash_prevention_stars, source_url
         FROM carsdb.kncap_official_assessments
-        ORDER BY assessment_year DESC, brand, model, assessment_id
+        ORDER BY overall_grade IS NULL, overall_grade ASC, assessment_year DESC, brand, model, assessment_id
     """,
     "used_models": """
         SELECT DISTINCT maker, model_name AS model
@@ -135,6 +130,110 @@ QUERIES = {
                road_environment_score, road_environment_grade
         FROM safetydb.traffic_safety_index
         ORDER BY stat_year DESC, province, district
+    """,
+    "traffic_regions": """
+        SELECT province, district FROM safetydb.safety_region ORDER BY province, district
+    """,
+    "local_traffic_years": """
+        WITH region AS (SELECT %s AS province, %s AS district)
+        SELECT stat_year AS year FROM safetydb.traffic_accidents_by_hour JOIN region USING (province, district)
+        UNION
+        SELECT stat_year FROM safetydb.safety_hotspot_region JOIN region USING (province, district)
+        UNION
+        SELECT stat_year FROM safetydb.traffic_safety_index JOIN region USING (province, district)
+        UNION
+        SELECT stat_year FROM safetydb.traffic_accidents_by_road_shape JOIN region USING (province, district)
+        UNION
+        SELECT stat_year FROM safetydb.traffic_accidents_by_vehicle_type JOIN region USING (province, district)
+        UNION
+        SELECT stat_year FROM safetydb.accident_district_stats JOIN region USING (province, district)
+        ORDER BY year DESC
+    """,
+    "local_hourly_accidents": """
+        SELECT start_hour, accident_count, death_count, injury_count
+        FROM safetydb.traffic_accidents_by_hour
+        WHERE province = %s AND district = %s AND stat_year = %s
+        ORDER BY start_hour
+    """,
+    "local_injury_trend": """
+        SELECT stat_year AS year, serious_injury_count, minor_injury_count
+        FROM safetydb.traffic_accidents_annual_by_severity
+        WHERE province = %s AND district = %s
+        ORDER BY stat_year
+    """,
+    "local_annual_injury_totals": """
+        SELECT stat_year AS year, SUM(injury_count) AS injury_count
+        FROM safetydb.traffic_accidents_by_hour
+        WHERE province = %s AND district = %s
+        GROUP BY stat_year
+        ORDER BY stat_year
+    """,
+    "local_road_shape_accidents": """
+        SELECT c.road_shape_group, s.road_shape, s.accident_count, s.death_count, s.injury_count
+        FROM safetydb.traffic_accidents_by_road_shape s
+        JOIN safetydb.safety_road_shape c USING (road_shape)
+        WHERE s.province = %s AND s.district = %s AND s.stat_year = %s
+        ORDER BY c.road_shape_group, s.road_shape
+    """,
+    "local_vehicle_type_accidents": """
+        SELECT at_fault_vehicle_type, accident_count
+        FROM safetydb.traffic_accidents_by_vehicle_type
+        WHERE province = %s AND district = %s AND stat_year = %s
+        ORDER BY accident_count DESC, at_fault_vehicle_type
+    """,
+    "local_district_accident_stats": """
+        SELECT CASE WHEN s.category_axis = '차량용도' THEN REPLACE(s.category_code, '|', ' · ')
+                    ELSE c.display_name END AS category,
+               s.accident_count, s.death_count, s.injury_count
+        FROM safetydb.accident_district_stats s
+        JOIN safetydb.accident_category c USING (category_axis, category_code)
+        WHERE s.province = %s AND s.district = %s AND s.stat_year = %s AND s.category_axis = %s
+        ORDER BY s.accident_count DESC, s.category_code
+    """,
+    "national_accident_cross_stats": """
+        SELECT s.stat_year AS year, s.aggregation_type, s.category_axis_a, s.category_axis_b,
+               CASE WHEN s.category_axis_a = '차량용도' THEN REPLACE(s.category_code_a, '|', ' · ')
+                    ELSE a.display_name END AS category_a,
+               b.display_name AS category_b, a.numeric_code AS sort_a, b.numeric_code AS sort_b,
+               s.accident_count
+        FROM safetydb.accident_national_cross_stats s
+        JOIN safetydb.accident_category a ON (a.category_axis, a.category_code) = (s.category_axis_a, s.category_code_a)
+        JOIN safetydb.accident_category b ON (b.category_axis, b.category_code) = (s.category_axis_b, s.category_code_b)
+        ORDER BY s.stat_year DESC, s.aggregation_type
+    """,
+    "province_period_accident_stats": """
+        SELECT p.period_id, p.start_year, p.end_year, c.display_name AS province,
+               s.accident_count, s.major_accident_count, s.serious_passenger_accident_count,
+               s.serious_freight_accident_count, s.death_count
+        FROM safetydb.accident_province_period_stats s
+        JOIN safetydb.dim_period p USING (period_id)
+        JOIN safetydb.accident_category c ON (c.category_axis, c.category_code) = (s.province_axis, s.province_code)
+        ORDER BY p.end_year DESC, p.start_year DESC, s.major_accident_count DESC, s.province_code
+    """,
+    "novice_accident_patterns": """
+        SELECT p.period_id, p.start_year, p.end_year, g.display_name AS gender, h.display_name AS time_slot,
+               v.display_name AS vehicle_type, r.display_name AS road_shape, s.accident_count
+        FROM safetydb.accident_driver_context d
+        JOIN safetydb.dim_period p ON p.period_id = d.period_id
+        JOIN safetydb.accident_driver_environment_stats s ON s.context_id = d.context_id
+        JOIN safetydb.accident_category g ON (g.category_axis, g.category_code) = (d.gender_axis, d.gender_code)
+        JOIN safetydb.accident_category h ON (h.category_axis, h.category_code) = (d.time_slot_axis, d.time_slot_code)
+        JOIN safetydb.accident_category v ON (v.category_axis, v.category_code) = (d.vehicle_type_axis, d.vehicle_type_code)
+        JOIN safetydb.accident_category r ON (r.category_axis, r.category_code) = (s.environment_axis, s.environment_code)
+        WHERE d.experience_axis = '경력' AND d.experience_code = '1' AND s.environment_axis = '도로형태'
+        ORDER BY p.end_year DESC, p.start_year DESC, h.numeric_code
+    """,
+    "road_risk_years": """
+        SELECT DISTINCT stat_year AS year FROM safetydb.road_segment_safety_risk ORDER BY stat_year DESC
+    """,
+    "road_risk_ranking": """
+        SELECT segment_link_id, road_risk_index, geometry_wkt,
+               fatal_accident_count + serious_injury_accident_count + minor_injury_accident_count
+                   + reported_injury_accident_count AS accident_count
+        FROM safetydb.road_segment_safety_risk
+        WHERE stat_year = %s
+        ORDER BY road_risk_index DESC, segment_link_id
+        LIMIT 100
     """,
 }
 
@@ -211,8 +310,6 @@ def load_data(dataset: str, parameters: tuple = ()) -> pd.DataFrame:
             if error.args[0] == ER.NO_SUCH_TABLE:
                 if dataset == "counts":
                     return query(cursor, QUERIES["counts_without_catalog"])
-                if dataset == "body_types":
-                    return pd.DataFrame(columns=["maker", "model", "body_type"])
                 if dataset == "new":
                     raise NewCarCatalogUnavailable("신차 카탈로그를 조회할 수 없습니다.") from error
                 if dataset == "iihs":
@@ -221,6 +318,8 @@ def load_data(dataset: str, parameters: tuple = ()) -> pd.DataFrame:
                     raise DatabaseError("KNCAP 평가 자료를 조회할 수 없습니다.") from error
                 if dataset == "used_models":
                     return pd.DataFrame(columns=["maker", "model"])
+                if dataset == "local_injury_trend":
+                    return pd.DataFrame(columns=["year", "serious_injury_count", "minor_injury_count"])
             raise
 
 
