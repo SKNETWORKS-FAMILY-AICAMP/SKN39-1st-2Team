@@ -1,0 +1,3787 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "database": 4,
+    "canvasType": "ERD",
+    "zoomLevel": 0.55,
+    "originX": 0,
+    "originY": 0,
+    "bracketType": 8,
+    "show": 509
+  },
+  "doc": {
+    "tableIds": [
+      "all_cars",
+      "iihs_safety_ratings",
+      "used_cars_tbl",
+      "vehicle_fuel_efficiency",
+      "newcar_models",
+      "newcar_models_specs",
+      "newcar_models_trims",
+      "newcar_models_includes",
+      "newcar_models_options",
+      "safety_region",
+      "traffic_accident_hotspots",
+      "safety_hotspot_region",
+      "traffic_safety_index",
+      "vehicle_safety_assessments"
+    ],
+    "relationshipIds": [
+      "fk_specs_model",
+      "fk_trims_model",
+      "fk_includes_model",
+      "fk_includes_trim",
+      "fk_options_model",
+      "fk_options_trim",
+      "fk_safety_hotspot_region_spot",
+      "fk_safety_hotspot_reporting_region",
+      "fk_safety_index_region"
+    ],
+    "indexIds": [
+      "iihs_safety_ratings.uk_vehicle_model",
+      "used_cars_tbl.idx_used_cars_model",
+      "used_cars_tbl.idx_used_cars_manufacturer",
+      "vehicle_fuel_efficiency.idx_vehicle_model",
+      "vehicle_fuel_efficiency.idx_fuel_release_year",
+      "newcar_models_trims.idx_trim_model_id",
+      "newcar_models_includes.idx_include_model_id",
+      "newcar_models_includes.idx_include_trim_pk",
+      "newcar_models_options.idx_option_model_id",
+      "newcar_models_options.idx_option_trim_pk",
+      "traffic_accident_hotspots.idx_hotspot_region_year",
+      "safety_hotspot_region.idx_safety_hotspot_reporting_region",
+      "traffic_safety_index.idx_safety_index_region_year",
+      "vehicle_safety_assessments.idx_assessment_model"
+    ],
+    "memoIds": [
+      "lookup_relationships"
+    ],
+    "tableGroupIds": [
+      "carsdb",
+      "safetydb"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "all_cars": {
+        "id": "all_cars",
+        "name": "all_cars",
+        "comment": "보험 등급과 중고차 차종 기준",
+        "groupId": "carsdb",
+        "columnIds": [
+          "all_cars.id",
+          "all_cars.maker_type",
+          "all_cars.maker",
+          "all_cars.model_name",
+          "all_cars.vehicle_type",
+          "all_cars.grade",
+          "all_cars.release_date",
+          "all_cars.remarks",
+          "all_cars.image_url",
+          "all_cars.page"
+        ],
+        "seqColumnIds": [
+          "all_cars.id",
+          "all_cars.maker_type",
+          "all_cars.maker",
+          "all_cars.model_name",
+          "all_cars.vehicle_type",
+          "all_cars.grade",
+          "all_cars.release_date",
+          "all_cars.remarks",
+          "all_cars.image_url",
+          "all_cars.page"
+        ],
+        "ui": {
+          "x": 55,
+          "y": 825,
+          "zIndex": 3,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "iihs_safety_ratings": {
+        "id": "iihs_safety_ratings",
+        "name": "iihs_safety_ratings",
+        "comment": "IIHS 수상 이력",
+        "groupId": "carsdb",
+        "columnIds": [
+          "iihs_safety_ratings.id",
+          "iihs_safety_ratings.vehicle_type",
+          "iihs_safety_ratings.model_name",
+          "iihs_safety_ratings.award",
+          "iihs_safety_ratings.detail_url"
+        ],
+        "seqColumnIds": [
+          "iihs_safety_ratings.id",
+          "iihs_safety_ratings.vehicle_type",
+          "iihs_safety_ratings.model_name",
+          "iihs_safety_ratings.award",
+          "iihs_safety_ratings.detail_url"
+        ],
+        "ui": {
+          "x": 920,
+          "y": 90,
+          "zIndex": 4,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "used_cars_tbl": {
+        "id": "used_cars_tbl",
+        "name": "used_cars_tbl",
+        "comment": "다나와 중고차 매물",
+        "groupId": "carsdb",
+        "columnIds": [
+          "used_cars_tbl.used_idx",
+          "used_cars_tbl.maker",
+          "used_cars_tbl.model_name",
+          "used_cars_tbl.trim_name",
+          "used_cars_tbl.listing_title",
+          "used_cars_tbl.model_year",
+          "used_cars_tbl.mileage_km",
+          "used_cars_tbl.price_krw",
+          "used_cars_tbl.fuel",
+          "used_cars_tbl.transmission",
+          "used_cars_tbl.color",
+          "used_cars_tbl.region",
+          "used_cars_tbl.dealer_com",
+          "used_cars_tbl.listed_date",
+          "used_cars_tbl.detail_url",
+          "used_cars_tbl.crawl_method",
+          "used_cars_tbl.collected_at_kst"
+        ],
+        "seqColumnIds": [
+          "used_cars_tbl.used_idx",
+          "used_cars_tbl.maker",
+          "used_cars_tbl.model_name",
+          "used_cars_tbl.trim_name",
+          "used_cars_tbl.listing_title",
+          "used_cars_tbl.model_year",
+          "used_cars_tbl.mileage_km",
+          "used_cars_tbl.price_krw",
+          "used_cars_tbl.fuel",
+          "used_cars_tbl.transmission",
+          "used_cars_tbl.color",
+          "used_cars_tbl.region",
+          "used_cars_tbl.dealer_com",
+          "used_cars_tbl.listed_date",
+          "used_cars_tbl.detail_url",
+          "used_cars_tbl.crawl_method",
+          "used_cars_tbl.collected_at_kst"
+        ],
+        "ui": {
+          "x": 490,
+          "y": 825,
+          "zIndex": 5,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "vehicle_fuel_efficiency": {
+        "id": "vehicle_fuel_efficiency",
+        "name": "vehicle_fuel_efficiency",
+        "comment": "공시 연비·전비",
+        "groupId": "carsdb",
+        "columnIds": [
+          "vehicle_fuel_efficiency.spec_id",
+          "vehicle_fuel_efficiency.brand",
+          "vehicle_fuel_efficiency.model",
+          "vehicle_fuel_efficiency.fuel_type",
+          "vehicle_fuel_efficiency.transmission",
+          "vehicle_fuel_efficiency.powertrain_type",
+          "vehicle_fuel_efficiency.vehicle_category",
+          "vehicle_fuel_efficiency.rated_efficiency",
+          "vehicle_fuel_efficiency.city_efficiency",
+          "vehicle_fuel_efficiency.highway_efficiency",
+          "vehicle_fuel_efficiency.co2_g_per_km",
+          "vehicle_fuel_efficiency.range_per_charge_km",
+          "vehicle_fuel_efficiency.displacement_cc",
+          "vehicle_fuel_efficiency.efficiency_grade",
+          "vehicle_fuel_efficiency.release_year",
+          "vehicle_fuel_efficiency.record_source",
+          "vehicle_fuel_efficiency.api_registered_dates",
+          "vehicle_fuel_efficiency.annual_energy_cost_file_krw",
+          "vehicle_fuel_efficiency.annual_energy_cost_api_krw"
+        ],
+        "seqColumnIds": [
+          "vehicle_fuel_efficiency.spec_id",
+          "vehicle_fuel_efficiency.brand",
+          "vehicle_fuel_efficiency.model",
+          "vehicle_fuel_efficiency.fuel_type",
+          "vehicle_fuel_efficiency.transmission",
+          "vehicle_fuel_efficiency.powertrain_type",
+          "vehicle_fuel_efficiency.vehicle_category",
+          "vehicle_fuel_efficiency.rated_efficiency",
+          "vehicle_fuel_efficiency.city_efficiency",
+          "vehicle_fuel_efficiency.highway_efficiency",
+          "vehicle_fuel_efficiency.co2_g_per_km",
+          "vehicle_fuel_efficiency.range_per_charge_km",
+          "vehicle_fuel_efficiency.displacement_cc",
+          "vehicle_fuel_efficiency.efficiency_grade",
+          "vehicle_fuel_efficiency.release_year",
+          "vehicle_fuel_efficiency.record_source",
+          "vehicle_fuel_efficiency.api_registered_dates",
+          "vehicle_fuel_efficiency.annual_energy_cost_file_krw",
+          "vehicle_fuel_efficiency.annual_energy_cost_api_krw"
+        ],
+        "ui": {
+          "x": 920,
+          "y": 825,
+          "zIndex": 6,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "newcar_models": {
+        "id": "newcar_models",
+        "name": "newcar_models",
+        "comment": "신차 카탈로그",
+        "groupId": "carsdb",
+        "columnIds": [
+          "newcar_models.id",
+          "newcar_models.brand",
+          "newcar_models.model",
+          "newcar_models.fuelLabel",
+          "newcar_models.vehicleClass",
+          "newcar_models.asOf",
+          "newcar_models.discontinued",
+          "newcar_models.verifiedAt",
+          "newcar_models.notice",
+          "newcar_models.evSubsidyNational",
+          "newcar_models.sub_model"
+        ],
+        "seqColumnIds": [
+          "newcar_models.id",
+          "newcar_models.brand",
+          "newcar_models.model",
+          "newcar_models.fuelLabel",
+          "newcar_models.vehicleClass",
+          "newcar_models.asOf",
+          "newcar_models.discontinued",
+          "newcar_models.verifiedAt",
+          "newcar_models.notice",
+          "newcar_models.evSubsidyNational",
+          "newcar_models.sub_model"
+        ],
+        "ui": {
+          "x": 55,
+          "y": 90,
+          "zIndex": 7,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "newcar_models_specs": {
+        "id": "newcar_models_specs",
+        "name": "newcar_models_specs",
+        "comment": "신차 제원",
+        "groupId": "carsdb",
+        "columnIds": [
+          "newcar_models_specs.model_id",
+          "newcar_models_specs.lengthMm",
+          "newcar_models_specs.widthMm",
+          "newcar_models_specs.heightMm",
+          "newcar_models_specs.wheelbaseMm",
+          "newcar_models_specs.weightKg",
+          "newcar_models_specs.engineCc",
+          "newcar_models_specs.fuelEff",
+          "newcar_models_specs.seats",
+          "newcar_models_specs.basis",
+          "newcar_models_specs.modelYear",
+          "newcar_models_specs.marketName"
+        ],
+        "seqColumnIds": [
+          "newcar_models_specs.model_id",
+          "newcar_models_specs.lengthMm",
+          "newcar_models_specs.widthMm",
+          "newcar_models_specs.heightMm",
+          "newcar_models_specs.wheelbaseMm",
+          "newcar_models_specs.weightKg",
+          "newcar_models_specs.engineCc",
+          "newcar_models_specs.fuelEff",
+          "newcar_models_specs.seats",
+          "newcar_models_specs.basis",
+          "newcar_models_specs.modelYear",
+          "newcar_models_specs.marketName"
+        ],
+        "ui": {
+          "x": 490,
+          "y": 90,
+          "zIndex": 8,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "newcar_models_trims": {
+        "id": "newcar_models_trims",
+        "name": "newcar_models_trims",
+        "comment": "신차 트림",
+        "groupId": "carsdb",
+        "columnIds": [
+          "newcar_models_trims.trim_pk",
+          "newcar_models_trims.model_id",
+          "newcar_models_trims.id",
+          "newcar_models_trims.label",
+          "newcar_models_trims.price",
+          "newcar_models_trims.basedOn",
+          "newcar_models_trims.colors",
+          "newcar_models_trims.evSubsidyNational"
+        ],
+        "seqColumnIds": [
+          "newcar_models_trims.trim_pk",
+          "newcar_models_trims.model_id",
+          "newcar_models_trims.id",
+          "newcar_models_trims.label",
+          "newcar_models_trims.price",
+          "newcar_models_trims.basedOn",
+          "newcar_models_trims.colors",
+          "newcar_models_trims.evSubsidyNational"
+        ],
+        "ui": {
+          "x": 55,
+          "y": 455,
+          "zIndex": 9,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "newcar_models_includes": {
+        "id": "newcar_models_includes",
+        "name": "newcar_models_includes",
+        "comment": "트림별 기본 품목",
+        "groupId": "carsdb",
+        "columnIds": [
+          "newcar_models_includes.include_pk",
+          "newcar_models_includes.model_id",
+          "newcar_models_includes.trim_pk",
+          "newcar_models_includes.includes"
+        ],
+        "seqColumnIds": [
+          "newcar_models_includes.include_pk",
+          "newcar_models_includes.model_id",
+          "newcar_models_includes.trim_pk",
+          "newcar_models_includes.includes"
+        ],
+        "ui": {
+          "x": 490,
+          "y": 490,
+          "zIndex": 10,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "newcar_models_options": {
+        "id": "newcar_models_options",
+        "name": "newcar_models_options",
+        "comment": "트림별 선택품목",
+        "groupId": "carsdb",
+        "columnIds": [
+          "newcar_models_options.option_pk",
+          "newcar_models_options.model_id",
+          "newcar_models_options.trim_pk",
+          "newcar_models_options.id",
+          "newcar_models_options.label",
+          "newcar_models_options.price",
+          "newcar_models_options.hint",
+          "newcar_models_options.details",
+          "newcar_models_options.excludes"
+        ],
+        "seqColumnIds": [
+          "newcar_models_options.option_pk",
+          "newcar_models_options.model_id",
+          "newcar_models_options.trim_pk",
+          "newcar_models_options.id",
+          "newcar_models_options.label",
+          "newcar_models_options.price",
+          "newcar_models_options.hint",
+          "newcar_models_options.details",
+          "newcar_models_options.excludes"
+        ],
+        "ui": {
+          "x": 920,
+          "y": 490,
+          "zIndex": 11,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "safety_region": {
+        "id": "safety_region",
+        "name": "safety_region",
+        "comment": "교통안전 집계 지역",
+        "groupId": "safetydb",
+        "columnIds": [
+          "safety_region.province",
+          "safety_region.district"
+        ],
+        "seqColumnIds": [
+          "safety_region.province",
+          "safety_region.district"
+        ],
+        "ui": {
+          "x": 1840,
+          "y": 325,
+          "zIndex": 12,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "traffic_accident_hotspots": {
+        "id": "traffic_accident_hotspots",
+        "name": "traffic_accident_hotspots",
+        "comment": "사고다발지점",
+        "groupId": "safetydb",
+        "columnIds": [
+          "traffic_accident_hotspots.stat_year",
+          "traffic_accident_hotspots.spot_code",
+          "traffic_accident_hotspots.record_source",
+          "traffic_accident_hotspots.afos_fid",
+          "traffic_accident_hotspots.afos_id",
+          "traffic_accident_hotspots.legal_dong_code",
+          "traffic_accident_hotspots.district_code",
+          "traffic_accident_hotspots.source_region_name",
+          "traffic_accident_hotspots.spot_name",
+          "traffic_accident_hotspots.accident_count",
+          "traffic_accident_hotspots.casualty_count",
+          "traffic_accident_hotspots.death_count",
+          "traffic_accident_hotspots.serious_injury_count",
+          "traffic_accident_hotspots.minor_injury_count",
+          "traffic_accident_hotspots.reported_injury_count",
+          "traffic_accident_hotspots.longitude",
+          "traffic_accident_hotspots.latitude",
+          "traffic_accident_hotspots.geometry_json"
+        ],
+        "seqColumnIds": [
+          "traffic_accident_hotspots.stat_year",
+          "traffic_accident_hotspots.spot_code",
+          "traffic_accident_hotspots.record_source",
+          "traffic_accident_hotspots.afos_fid",
+          "traffic_accident_hotspots.afos_id",
+          "traffic_accident_hotspots.legal_dong_code",
+          "traffic_accident_hotspots.district_code",
+          "traffic_accident_hotspots.source_region_name",
+          "traffic_accident_hotspots.spot_name",
+          "traffic_accident_hotspots.accident_count",
+          "traffic_accident_hotspots.casualty_count",
+          "traffic_accident_hotspots.death_count",
+          "traffic_accident_hotspots.serious_injury_count",
+          "traffic_accident_hotspots.minor_injury_count",
+          "traffic_accident_hotspots.reported_injury_count",
+          "traffic_accident_hotspots.longitude",
+          "traffic_accident_hotspots.latitude",
+          "traffic_accident_hotspots.geometry_json"
+        ],
+        "ui": {
+          "x": 1410,
+          "y": 90,
+          "zIndex": 13,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "safety_hotspot_region": {
+        "id": "safety_hotspot_region",
+        "name": "safety_hotspot_region",
+        "comment": "사고다발지점의 집계 지역",
+        "groupId": "safetydb",
+        "columnIds": [
+          "safety_hotspot_region.stat_year",
+          "safety_hotspot_region.spot_code",
+          "safety_hotspot_region.province",
+          "safety_hotspot_region.district"
+        ],
+        "seqColumnIds": [
+          "safety_hotspot_region.stat_year",
+          "safety_hotspot_region.spot_code",
+          "safety_hotspot_region.province",
+          "safety_hotspot_region.district"
+        ],
+        "ui": {
+          "x": 1840,
+          "y": 90,
+          "zIndex": 14,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "traffic_safety_index": {
+        "id": "traffic_safety_index",
+        "name": "traffic_safety_index",
+        "comment": "지역별 교통안전지수",
+        "groupId": "safetydb",
+        "columnIds": [
+          "traffic_safety_index.stat_year",
+          "traffic_safety_index.province",
+          "traffic_safety_index.district",
+          "traffic_safety_index.district_group",
+          "traffic_safety_index.overall_score",
+          "traffic_safety_index.group_rank",
+          "traffic_safety_index.overall_grade",
+          "traffic_safety_index.commercial_vehicle_score",
+          "traffic_safety_index.commercial_vehicle_grade",
+          "traffic_safety_index.bicycle_motorcycle_score",
+          "traffic_safety_index.bicycle_motorcycle_grade",
+          "traffic_safety_index.pedestrian_score",
+          "traffic_safety_index.pedestrian_grade",
+          "traffic_safety_index.vulnerable_user_score",
+          "traffic_safety_index.vulnerable_user_grade",
+          "traffic_safety_index.driver_score",
+          "traffic_safety_index.driver_grade",
+          "traffic_safety_index.road_environment_score",
+          "traffic_safety_index.road_environment_grade"
+        ],
+        "seqColumnIds": [
+          "traffic_safety_index.stat_year",
+          "traffic_safety_index.province",
+          "traffic_safety_index.district",
+          "traffic_safety_index.district_group",
+          "traffic_safety_index.overall_score",
+          "traffic_safety_index.group_rank",
+          "traffic_safety_index.overall_grade",
+          "traffic_safety_index.commercial_vehicle_score",
+          "traffic_safety_index.commercial_vehicle_grade",
+          "traffic_safety_index.bicycle_motorcycle_score",
+          "traffic_safety_index.bicycle_motorcycle_grade",
+          "traffic_safety_index.pedestrian_score",
+          "traffic_safety_index.pedestrian_grade",
+          "traffic_safety_index.vulnerable_user_score",
+          "traffic_safety_index.vulnerable_user_grade",
+          "traffic_safety_index.driver_score",
+          "traffic_safety_index.driver_grade",
+          "traffic_safety_index.road_environment_score",
+          "traffic_safety_index.road_environment_grade"
+        ],
+        "ui": {
+          "x": 1840,
+          "y": 615,
+          "zIndex": 15,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      },
+      "vehicle_safety_assessments": {
+        "id": "vehicle_safety_assessments",
+        "name": "vehicle_safety_assessments",
+        "comment": "차량안전평가와 차체 형태",
+        "groupId": "safetydb",
+        "columnIds": [
+          "vehicle_safety_assessments.assessment_year",
+          "vehicle_safety_assessments.brand",
+          "vehicle_safety_assessments.model",
+          "vehicle_safety_assessments.powertrain",
+          "vehicle_safety_assessments.body_type",
+          "vehicle_safety_assessments.overall_grade",
+          "vehicle_safety_assessments.overall_score",
+          "vehicle_safety_assessments.crash_score",
+          "vehicle_safety_assessments.road_user_score",
+          "vehicle_safety_assessments.crash_prevention_score",
+          "vehicle_safety_assessments.source_url"
+        ],
+        "seqColumnIds": [
+          "vehicle_safety_assessments.assessment_year",
+          "vehicle_safety_assessments.brand",
+          "vehicle_safety_assessments.model",
+          "vehicle_safety_assessments.powertrain",
+          "vehicle_safety_assessments.body_type",
+          "vehicle_safety_assessments.overall_grade",
+          "vehicle_safety_assessments.overall_score",
+          "vehicle_safety_assessments.crash_score",
+          "vehicle_safety_assessments.road_user_score",
+          "vehicle_safety_assessments.crash_prevention_score",
+          "vehicle_safety_assessments.source_url"
+        ],
+        "ui": {
+          "x": 1410,
+          "y": 660,
+          "zIndex": 16,
+          "widthName": 360,
+          "widthLogicalName": 60,
+          "widthComment": 210,
+          "color": ""
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "all_cars.id": {
+        "id": "all_cars.id",
+        "tableId": "all_cars",
+        "name": "id",
+        "dataType": "int",
+        "default": "",
+        "comment": "",
+        "options": 11,
+        "ui": {
+          "keys": 1,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "all_cars.maker_type": {
+        "id": "all_cars.maker_type",
+        "tableId": "all_cars",
+        "name": "maker_type",
+        "dataType": "varchar(50)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "all_cars.maker": {
+        "id": "all_cars.maker",
+        "tableId": "all_cars",
+        "name": "maker",
+        "dataType": "varchar(50)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "all_cars.model_name": {
+        "id": "all_cars.model_name",
+        "tableId": "all_cars",
+        "name": "model_name",
+        "dataType": "varchar(50)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "all_cars.vehicle_type": {
+        "id": "all_cars.vehicle_type",
+        "tableId": "all_cars",
+        "name": "vehicle_type",
+        "dataType": "varchar(50)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 108,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "all_cars.grade": {
+        "id": "all_cars.grade",
+        "tableId": "all_cars",
+        "name": "grade",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "all_cars.release_date": {
+        "id": "all_cars.release_date",
+        "tableId": "all_cars",
+        "name": "release_date",
+        "dataType": "varchar(50)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 108,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "all_cars.remarks": {
+        "id": "all_cars.remarks",
+        "tableId": "all_cars",
+        "name": "remarks",
+        "dataType": "varchar(50)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "all_cars.image_url": {
+        "id": "all_cars.image_url",
+        "tableId": "all_cars",
+        "name": "image_url",
+        "dataType": "varchar(50)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 84,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "all_cars.page": {
+        "id": "all_cars.page",
+        "tableId": "all_cars",
+        "name": "page",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "iihs_safety_ratings.id": {
+        "id": "iihs_safety_ratings.id",
+        "tableId": "iihs_safety_ratings",
+        "name": "id",
+        "dataType": "int",
+        "default": "",
+        "comment": "",
+        "options": 11,
+        "ui": {
+          "keys": 1,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "iihs_safety_ratings.vehicle_type": {
+        "id": "iihs_safety_ratings.vehicle_type",
+        "tableId": "iihs_safety_ratings",
+        "name": "vehicle_type",
+        "dataType": "varchar(100)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 108,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "iihs_safety_ratings.model_name": {
+        "id": "iihs_safety_ratings.model_name",
+        "tableId": "iihs_safety_ratings",
+        "name": "model_name",
+        "dataType": "varchar(150)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "iihs_safety_ratings.award": {
+        "id": "iihs_safety_ratings.award",
+        "tableId": "iihs_safety_ratings",
+        "name": "award",
+        "dataType": "varchar(50)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "iihs_safety_ratings.detail_url": {
+        "id": "iihs_safety_ratings.detail_url",
+        "tableId": "iihs_safety_ratings",
+        "name": "detail_url",
+        "dataType": "varchar(500)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.used_idx": {
+        "id": "used_cars_tbl.used_idx",
+        "tableId": "used_cars_tbl",
+        "name": "used_idx",
+        "dataType": "int",
+        "default": "",
+        "comment": "",
+        "options": 11,
+        "ui": {
+          "keys": 1,
+          "widthName": 76,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.maker": {
+        "id": "used_cars_tbl.maker",
+        "tableId": "used_cars_tbl",
+        "name": "maker",
+        "dataType": "varchar(64)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.model_name": {
+        "id": "used_cars_tbl.model_name",
+        "tableId": "used_cars_tbl",
+        "name": "model_name",
+        "dataType": "varchar(128)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.trim_name": {
+        "id": "used_cars_tbl.trim_name",
+        "tableId": "used_cars_tbl",
+        "name": "trim_name",
+        "dataType": "varchar(255)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 84,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.listing_title": {
+        "id": "used_cars_tbl.listing_title",
+        "tableId": "used_cars_tbl",
+        "name": "listing_title",
+        "dataType": "varchar(255)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 116,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.model_year": {
+        "id": "used_cars_tbl.model_year",
+        "tableId": "used_cars_tbl",
+        "name": "model_year",
+        "dataType": "smallint unsigned",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 148,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.mileage_km": {
+        "id": "used_cars_tbl.mileage_km",
+        "tableId": "used_cars_tbl",
+        "name": "mileage_km",
+        "dataType": "int unsigned",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.price_krw": {
+        "id": "used_cars_tbl.price_krw",
+        "tableId": "used_cars_tbl",
+        "name": "price_krw",
+        "dataType": "bigint unsigned",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 84,
+          "widthDataType": 132,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.fuel": {
+        "id": "used_cars_tbl.fuel",
+        "tableId": "used_cars_tbl",
+        "name": "fuel",
+        "dataType": "varchar(32)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.transmission": {
+        "id": "used_cars_tbl.transmission",
+        "tableId": "used_cars_tbl",
+        "name": "transmission",
+        "dataType": "varchar(32)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 108,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.color": {
+        "id": "used_cars_tbl.color",
+        "tableId": "used_cars_tbl",
+        "name": "color",
+        "dataType": "varchar(32)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.region": {
+        "id": "used_cars_tbl.region",
+        "tableId": "used_cars_tbl",
+        "name": "region",
+        "dataType": "varchar(64)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.dealer_com": {
+        "id": "used_cars_tbl.dealer_com",
+        "tableId": "used_cars_tbl",
+        "name": "dealer_com",
+        "dataType": "varchar(128)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.listed_date": {
+        "id": "used_cars_tbl.listed_date",
+        "tableId": "used_cars_tbl",
+        "name": "listed_date",
+        "dataType": "date",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 100,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.detail_url": {
+        "id": "used_cars_tbl.detail_url",
+        "tableId": "used_cars_tbl",
+        "name": "detail_url",
+        "dataType": "varchar(2048)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 116,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.crawl_method": {
+        "id": "used_cars_tbl.crawl_method",
+        "tableId": "used_cars_tbl",
+        "name": "crawl_method",
+        "dataType": "varchar(128)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 108,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "used_cars_tbl.collected_at_kst": {
+        "id": "used_cars_tbl.collected_at_kst",
+        "tableId": "used_cars_tbl",
+        "name": "collected_at_kst",
+        "dataType": "datetime",
+        "default": "",
+        "comment": "KST (UTC+09:00)",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 140,
+          "widthDataType": 76,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.spec_id": {
+        "id": "vehicle_fuel_efficiency.spec_id",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "spec_id",
+        "dataType": "binary(32)",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 75,
+          "widthDataType": 92,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.brand": {
+        "id": "vehicle_fuel_efficiency.brand",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "brand",
+        "dataType": "varchar(80)",
+        "default": "",
+        "comment": "업체명",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.model": {
+        "id": "vehicle_fuel_efficiency.model",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "model",
+        "dataType": "varchar(120)",
+        "default": "",
+        "comment": "모델명",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.fuel_type": {
+        "id": "vehicle_fuel_efficiency.fuel_type",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "fuel_type",
+        "dataType": "varchar(20)",
+        "default": "",
+        "comment": "연료",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 84,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.transmission": {
+        "id": "vehicle_fuel_efficiency.transmission",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "transmission",
+        "dataType": "varchar(20)",
+        "default": "",
+        "comment": "변속형식",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 108,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.powertrain_type": {
+        "id": "vehicle_fuel_efficiency.powertrain_type",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "powertrain_type",
+        "dataType": "varchar(20)",
+        "default": "",
+        "comment": "차량형식",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 132,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.vehicle_category": {
+        "id": "vehicle_fuel_efficiency.vehicle_category",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "vehicle_category",
+        "dataType": "varchar(20)",
+        "default": "",
+        "comment": "자동차 종류",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 140,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.rated_efficiency": {
+        "id": "vehicle_fuel_efficiency.rated_efficiency",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "rated_efficiency",
+        "dataType": "decimal(8,3)",
+        "default": "",
+        "comment": "표시연비",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 140,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.city_efficiency": {
+        "id": "vehicle_fuel_efficiency.city_efficiency",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "city_efficiency",
+        "dataType": "decimal(8,3)",
+        "default": "NULL",
+        "comment": "도심주행연비",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 132,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.highway_efficiency": {
+        "id": "vehicle_fuel_efficiency.highway_efficiency",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "highway_efficiency",
+        "dataType": "decimal(8,3)",
+        "default": "NULL",
+        "comment": "고속도로연비",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 156,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.co2_g_per_km": {
+        "id": "vehicle_fuel_efficiency.co2_g_per_km",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "co2_g_per_km",
+        "dataType": "smallint unsigned",
+        "default": "NULL",
+        "comment": "CO2배출량(g/km)",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 108,
+          "widthDataType": 148,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.range_per_charge_km": {
+        "id": "vehicle_fuel_efficiency.range_per_charge_km",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "range_per_charge_km",
+        "dataType": "decimal(8,3)",
+        "default": "NULL",
+        "comment": "1회충전주행거리(km)",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 164,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.displacement_cc": {
+        "id": "vehicle_fuel_efficiency.displacement_cc",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "displacement_cc",
+        "dataType": "smallint unsigned",
+        "default": "NULL",
+        "comment": "배기량",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 132,
+          "widthDataType": 148,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.efficiency_grade": {
+        "id": "vehicle_fuel_efficiency.efficiency_grade",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "efficiency_grade",
+        "dataType": "varchar(16)",
+        "default": "",
+        "comment": "등급",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 140,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.release_year": {
+        "id": "vehicle_fuel_efficiency.release_year",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "release_year",
+        "dataType": "smallint unsigned",
+        "default": "",
+        "comment": "출시연도",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 108,
+          "widthDataType": 148,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.record_source": {
+        "id": "vehicle_fuel_efficiency.record_source",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "record_source",
+        "dataType": "varchar(16)",
+        "default": "",
+        "comment": "출처",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 116,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.api_registered_dates": {
+        "id": "vehicle_fuel_efficiency.api_registered_dates",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "api_registered_dates",
+        "dataType": "text",
+        "default": "",
+        "comment": "API 데이터 등록일",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 172,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.annual_energy_cost_file_krw": {
+        "id": "vehicle_fuel_efficiency.annual_energy_cost_file_krw",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "annual_energy_cost_file_krw",
+        "dataType": "int unsigned",
+        "default": "NULL",
+        "comment": "예상 연간유류비(파일)",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 228,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_fuel_efficiency.annual_energy_cost_api_krw": {
+        "id": "vehicle_fuel_efficiency.annual_energy_cost_api_krw",
+        "tableId": "vehicle_fuel_efficiency",
+        "name": "annual_energy_cost_api_krw",
+        "dataType": "int unsigned",
+        "default": "NULL",
+        "comment": "예상 연간유류비(API)",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 220,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models.id": {
+        "id": "newcar_models.id",
+        "tableId": "newcar_models",
+        "name": "id",
+        "dataType": "varchar(100)",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 75,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models.brand": {
+        "id": "newcar_models.brand",
+        "tableId": "newcar_models",
+        "name": "brand",
+        "dataType": "varchar(100)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models.model": {
+        "id": "newcar_models.model",
+        "tableId": "newcar_models",
+        "name": "model",
+        "dataType": "varchar(200)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models.fuelLabel": {
+        "id": "newcar_models.fuelLabel",
+        "tableId": "newcar_models",
+        "name": "fuelLabel",
+        "dataType": "varchar(200)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 84,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models.vehicleClass": {
+        "id": "newcar_models.vehicleClass",
+        "tableId": "newcar_models",
+        "name": "vehicleClass",
+        "dataType": "varchar(100)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 108,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models.asOf": {
+        "id": "newcar_models.asOf",
+        "tableId": "newcar_models",
+        "name": "asOf",
+        "dataType": "varchar(20)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models.discontinued": {
+        "id": "newcar_models.discontinued",
+        "tableId": "newcar_models",
+        "name": "discontinued",
+        "dataType": "tinyint(1)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 108,
+          "widthDataType": 92,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models.verifiedAt": {
+        "id": "newcar_models.verifiedAt",
+        "tableId": "newcar_models",
+        "name": "verifiedAt",
+        "dataType": "varchar(20)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models.notice": {
+        "id": "newcar_models.notice",
+        "tableId": "newcar_models",
+        "name": "notice",
+        "dataType": "text",
+        "default": "",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models.evSubsidyNational": {
+        "id": "newcar_models.evSubsidyNational",
+        "tableId": "newcar_models",
+        "name": "evSubsidyNational",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 148,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models.sub_model": {
+        "id": "newcar_models.sub_model",
+        "tableId": "newcar_models",
+        "name": "sub_model",
+        "dataType": "varchar(200)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 84,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_specs.model_id": {
+        "id": "newcar_models_specs.model_id",
+        "tableId": "newcar_models_specs",
+        "name": "model_id",
+        "dataType": "varchar(100)",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 76,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_specs.lengthMm": {
+        "id": "newcar_models_specs.lengthMm",
+        "tableId": "newcar_models_specs",
+        "name": "lengthMm",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 76,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_specs.widthMm": {
+        "id": "newcar_models_specs.widthMm",
+        "tableId": "newcar_models_specs",
+        "name": "widthMm",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_specs.heightMm": {
+        "id": "newcar_models_specs.heightMm",
+        "tableId": "newcar_models_specs",
+        "name": "heightMm",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 76,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_specs.wheelbaseMm": {
+        "id": "newcar_models_specs.wheelbaseMm",
+        "tableId": "newcar_models_specs",
+        "name": "wheelbaseMm",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 100,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_specs.weightKg": {
+        "id": "newcar_models_specs.weightKg",
+        "tableId": "newcar_models_specs",
+        "name": "weightKg",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 76,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_specs.engineCc": {
+        "id": "newcar_models_specs.engineCc",
+        "tableId": "newcar_models_specs",
+        "name": "engineCc",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 76,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_specs.fuelEff": {
+        "id": "newcar_models_specs.fuelEff",
+        "tableId": "newcar_models_specs",
+        "name": "fuelEff",
+        "dataType": "varchar(300)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_specs.seats": {
+        "id": "newcar_models_specs.seats",
+        "tableId": "newcar_models_specs",
+        "name": "seats",
+        "dataType": "varchar(100)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_specs.basis": {
+        "id": "newcar_models_specs.basis",
+        "tableId": "newcar_models_specs",
+        "name": "basis",
+        "dataType": "text",
+        "default": "",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_specs.modelYear": {
+        "id": "newcar_models_specs.modelYear",
+        "tableId": "newcar_models_specs",
+        "name": "modelYear",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 84,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_specs.marketName": {
+        "id": "newcar_models_specs.marketName",
+        "tableId": "newcar_models_specs",
+        "name": "marketName",
+        "dataType": "varchar(200)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_trims.trim_pk": {
+        "id": "newcar_models_trims.trim_pk",
+        "tableId": "newcar_models_trims",
+        "name": "trim_pk",
+        "dataType": "bigint",
+        "default": "",
+        "comment": "",
+        "options": 11,
+        "ui": {
+          "keys": 1,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_trims.model_id": {
+        "id": "newcar_models_trims.model_id",
+        "tableId": "newcar_models_trims",
+        "name": "model_id",
+        "dataType": "varchar(100)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 76,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_trims.id": {
+        "id": "newcar_models_trims.id",
+        "tableId": "newcar_models_trims",
+        "name": "id",
+        "dataType": "varchar(100)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_trims.label": {
+        "id": "newcar_models_trims.label",
+        "tableId": "newcar_models_trims",
+        "name": "label",
+        "dataType": "varchar(200)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_trims.price": {
+        "id": "newcar_models_trims.price",
+        "tableId": "newcar_models_trims",
+        "name": "price",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_trims.basedOn": {
+        "id": "newcar_models_trims.basedOn",
+        "tableId": "newcar_models_trims",
+        "name": "basedOn",
+        "dataType": "varchar(100)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_trims.colors": {
+        "id": "newcar_models_trims.colors",
+        "tableId": "newcar_models_trims",
+        "name": "colors",
+        "dataType": "json",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_trims.evSubsidyNational": {
+        "id": "newcar_models_trims.evSubsidyNational",
+        "tableId": "newcar_models_trims",
+        "name": "evSubsidyNational",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 148,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_includes.include_pk": {
+        "id": "newcar_models_includes.include_pk",
+        "tableId": "newcar_models_includes",
+        "name": "include_pk",
+        "dataType": "bigint",
+        "default": "",
+        "comment": "",
+        "options": 11,
+        "ui": {
+          "keys": 1,
+          "widthName": 92,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_includes.model_id": {
+        "id": "newcar_models_includes.model_id",
+        "tableId": "newcar_models_includes",
+        "name": "model_id",
+        "dataType": "varchar(100)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 76,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_includes.trim_pk": {
+        "id": "newcar_models_includes.trim_pk",
+        "tableId": "newcar_models_includes",
+        "name": "trim_pk",
+        "dataType": "bigint",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_includes.includes": {
+        "id": "newcar_models_includes.includes",
+        "tableId": "newcar_models_includes",
+        "name": "includes",
+        "dataType": "text",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 76,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_options.option_pk": {
+        "id": "newcar_models_options.option_pk",
+        "tableId": "newcar_models_options",
+        "name": "option_pk",
+        "dataType": "bigint",
+        "default": "",
+        "comment": "",
+        "options": 11,
+        "ui": {
+          "keys": 1,
+          "widthName": 84,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_options.model_id": {
+        "id": "newcar_models_options.model_id",
+        "tableId": "newcar_models_options",
+        "name": "model_id",
+        "dataType": "varchar(100)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 76,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_options.trim_pk": {
+        "id": "newcar_models_options.trim_pk",
+        "tableId": "newcar_models_options",
+        "name": "trim_pk",
+        "dataType": "bigint",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_options.id": {
+        "id": "newcar_models_options.id",
+        "tableId": "newcar_models_options",
+        "name": "id",
+        "dataType": "varchar(100)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_options.label": {
+        "id": "newcar_models_options.label",
+        "tableId": "newcar_models_options",
+        "name": "label",
+        "dataType": "varchar(300)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_options.price": {
+        "id": "newcar_models_options.price",
+        "tableId": "newcar_models_options",
+        "name": "price",
+        "dataType": "int",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_options.hint": {
+        "id": "newcar_models_options.hint",
+        "tableId": "newcar_models_options",
+        "name": "hint",
+        "dataType": "text",
+        "default": "",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_options.details": {
+        "id": "newcar_models_options.details",
+        "tableId": "newcar_models_options",
+        "name": "details",
+        "dataType": "text",
+        "default": "",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "newcar_models_options.excludes": {
+        "id": "newcar_models_options.excludes",
+        "tableId": "newcar_models_options",
+        "name": "excludes",
+        "dataType": "json",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 76,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "safety_region.province": {
+        "id": "safety_region.province",
+        "tableId": "safety_region",
+        "name": "province",
+        "dataType": "varchar(24)",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 76,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "safety_region.district": {
+        "id": "safety_region.district",
+        "tableId": "safety_region",
+        "name": "district",
+        "dataType": "varchar(48)",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 76,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.stat_year": {
+        "id": "traffic_accident_hotspots.stat_year",
+        "tableId": "traffic_accident_hotspots",
+        "name": "stat_year",
+        "dataType": "smallint unsigned",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 84,
+          "widthDataType": 148,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.spot_code": {
+        "id": "traffic_accident_hotspots.spot_code",
+        "tableId": "traffic_accident_hotspots",
+        "name": "spot_code",
+        "dataType": "varchar(32)",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 84,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.record_source": {
+        "id": "traffic_accident_hotspots.record_source",
+        "tableId": "traffic_accident_hotspots",
+        "name": "record_source",
+        "dataType": "varchar(32)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 116,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.afos_fid": {
+        "id": "traffic_accident_hotspots.afos_fid",
+        "tableId": "traffic_accident_hotspots",
+        "name": "afos_fid",
+        "dataType": "varchar(32)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 76,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.afos_id": {
+        "id": "traffic_accident_hotspots.afos_id",
+        "tableId": "traffic_accident_hotspots",
+        "name": "afos_id",
+        "dataType": "varchar(32)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 75,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.legal_dong_code": {
+        "id": "traffic_accident_hotspots.legal_dong_code",
+        "tableId": "traffic_accident_hotspots",
+        "name": "legal_dong_code",
+        "dataType": "char(10)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 132,
+          "widthDataType": 76,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.district_code": {
+        "id": "traffic_accident_hotspots.district_code",
+        "tableId": "traffic_accident_hotspots",
+        "name": "district_code",
+        "dataType": "char(5)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 116,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.source_region_name": {
+        "id": "traffic_accident_hotspots.source_region_name",
+        "tableId": "traffic_accident_hotspots",
+        "name": "source_region_name",
+        "dataType": "varchar(100)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 156,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.spot_name": {
+        "id": "traffic_accident_hotspots.spot_name",
+        "tableId": "traffic_accident_hotspots",
+        "name": "spot_name",
+        "dataType": "varchar(255)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 84,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.accident_count": {
+        "id": "traffic_accident_hotspots.accident_count",
+        "tableId": "traffic_accident_hotspots",
+        "name": "accident_count",
+        "dataType": "int unsigned",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 124,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.casualty_count": {
+        "id": "traffic_accident_hotspots.casualty_count",
+        "tableId": "traffic_accident_hotspots",
+        "name": "casualty_count",
+        "dataType": "int unsigned",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 124,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.death_count": {
+        "id": "traffic_accident_hotspots.death_count",
+        "tableId": "traffic_accident_hotspots",
+        "name": "death_count",
+        "dataType": "int unsigned",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 100,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.serious_injury_count": {
+        "id": "traffic_accident_hotspots.serious_injury_count",
+        "tableId": "traffic_accident_hotspots",
+        "name": "serious_injury_count",
+        "dataType": "int unsigned",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 172,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.minor_injury_count": {
+        "id": "traffic_accident_hotspots.minor_injury_count",
+        "tableId": "traffic_accident_hotspots",
+        "name": "minor_injury_count",
+        "dataType": "int unsigned",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 156,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.reported_injury_count": {
+        "id": "traffic_accident_hotspots.reported_injury_count",
+        "tableId": "traffic_accident_hotspots",
+        "name": "reported_injury_count",
+        "dataType": "int unsigned",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 180,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.longitude": {
+        "id": "traffic_accident_hotspots.longitude",
+        "tableId": "traffic_accident_hotspots",
+        "name": "longitude",
+        "dataType": "decimal(16,12)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 84,
+          "widthDataType": 124,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.latitude": {
+        "id": "traffic_accident_hotspots.latitude",
+        "tableId": "traffic_accident_hotspots",
+        "name": "latitude",
+        "dataType": "decimal(16,12)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 76,
+          "widthDataType": 124,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_accident_hotspots.geometry_json": {
+        "id": "traffic_accident_hotspots.geometry_json",
+        "tableId": "traffic_accident_hotspots",
+        "name": "geometry_json",
+        "dataType": "json",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 116,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "safety_hotspot_region.stat_year": {
+        "id": "safety_hotspot_region.stat_year",
+        "tableId": "safety_hotspot_region",
+        "name": "stat_year",
+        "dataType": "smallint unsigned",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 84,
+          "widthDataType": 148,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "safety_hotspot_region.spot_code": {
+        "id": "safety_hotspot_region.spot_code",
+        "tableId": "safety_hotspot_region",
+        "name": "spot_code",
+        "dataType": "varchar(32)",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 84,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "safety_hotspot_region.province": {
+        "id": "safety_hotspot_region.province",
+        "tableId": "safety_hotspot_region",
+        "name": "province",
+        "dataType": "varchar(24)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 76,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "safety_hotspot_region.district": {
+        "id": "safety_hotspot_region.district",
+        "tableId": "safety_hotspot_region",
+        "name": "district",
+        "dataType": "varchar(48)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 76,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.stat_year": {
+        "id": "traffic_safety_index.stat_year",
+        "tableId": "traffic_safety_index",
+        "name": "stat_year",
+        "dataType": "smallint unsigned",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 84,
+          "widthDataType": 148,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.province": {
+        "id": "traffic_safety_index.province",
+        "tableId": "traffic_safety_index",
+        "name": "province",
+        "dataType": "varchar(24)",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 76,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.district": {
+        "id": "traffic_safety_index.district",
+        "tableId": "traffic_safety_index",
+        "name": "district",
+        "dataType": "varchar(48)",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 76,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.district_group": {
+        "id": "traffic_safety_index.district_group",
+        "tableId": "traffic_safety_index",
+        "name": "district_group",
+        "dataType": "varchar(48)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 124,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.overall_score": {
+        "id": "traffic_safety_index.overall_score",
+        "tableId": "traffic_safety_index",
+        "name": "overall_score",
+        "dataType": "decimal(5,2)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 116,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.group_rank": {
+        "id": "traffic_safety_index.group_rank",
+        "tableId": "traffic_safety_index",
+        "name": "group_rank",
+        "dataType": "smallint unsigned",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 148,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.overall_grade": {
+        "id": "traffic_safety_index.overall_grade",
+        "tableId": "traffic_safety_index",
+        "name": "overall_grade",
+        "dataType": "char(1)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 116,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.commercial_vehicle_score": {
+        "id": "traffic_safety_index.commercial_vehicle_score",
+        "tableId": "traffic_safety_index",
+        "name": "commercial_vehicle_score",
+        "dataType": "decimal(5,2)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 204,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.commercial_vehicle_grade": {
+        "id": "traffic_safety_index.commercial_vehicle_grade",
+        "tableId": "traffic_safety_index",
+        "name": "commercial_vehicle_grade",
+        "dataType": "char(1)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 204,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.bicycle_motorcycle_score": {
+        "id": "traffic_safety_index.bicycle_motorcycle_score",
+        "tableId": "traffic_safety_index",
+        "name": "bicycle_motorcycle_score",
+        "dataType": "decimal(5,2)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 204,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.bicycle_motorcycle_grade": {
+        "id": "traffic_safety_index.bicycle_motorcycle_grade",
+        "tableId": "traffic_safety_index",
+        "name": "bicycle_motorcycle_grade",
+        "dataType": "char(1)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 204,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.pedestrian_score": {
+        "id": "traffic_safety_index.pedestrian_score",
+        "tableId": "traffic_safety_index",
+        "name": "pedestrian_score",
+        "dataType": "decimal(5,2)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 140,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.pedestrian_grade": {
+        "id": "traffic_safety_index.pedestrian_grade",
+        "tableId": "traffic_safety_index",
+        "name": "pedestrian_grade",
+        "dataType": "char(1)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 140,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.vulnerable_user_score": {
+        "id": "traffic_safety_index.vulnerable_user_score",
+        "tableId": "traffic_safety_index",
+        "name": "vulnerable_user_score",
+        "dataType": "decimal(5,2)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 180,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.vulnerable_user_grade": {
+        "id": "traffic_safety_index.vulnerable_user_grade",
+        "tableId": "traffic_safety_index",
+        "name": "vulnerable_user_grade",
+        "dataType": "char(1)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 180,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.driver_score": {
+        "id": "traffic_safety_index.driver_score",
+        "tableId": "traffic_safety_index",
+        "name": "driver_score",
+        "dataType": "decimal(5,2)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 108,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.driver_grade": {
+        "id": "traffic_safety_index.driver_grade",
+        "tableId": "traffic_safety_index",
+        "name": "driver_grade",
+        "dataType": "char(1)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 108,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.road_environment_score": {
+        "id": "traffic_safety_index.road_environment_score",
+        "tableId": "traffic_safety_index",
+        "name": "road_environment_score",
+        "dataType": "decimal(5,2)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 188,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "traffic_safety_index.road_environment_grade": {
+        "id": "traffic_safety_index.road_environment_grade",
+        "tableId": "traffic_safety_index",
+        "name": "road_environment_grade",
+        "dataType": "char(1)",
+        "default": "NULL",
+        "comment": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 188,
+          "widthDataType": 75,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_safety_assessments.assessment_year": {
+        "id": "vehicle_safety_assessments.assessment_year",
+        "tableId": "vehicle_safety_assessments",
+        "name": "assessment_year",
+        "dataType": "smallint unsigned",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 132,
+          "widthDataType": 148,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_safety_assessments.brand": {
+        "id": "vehicle_safety_assessments.brand",
+        "tableId": "vehicle_safety_assessments",
+        "name": "brand",
+        "dataType": "varchar(80)",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 75,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_safety_assessments.model": {
+        "id": "vehicle_safety_assessments.model",
+        "tableId": "vehicle_safety_assessments",
+        "name": "model",
+        "dataType": "varchar(120)",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 75,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_safety_assessments.powertrain": {
+        "id": "vehicle_safety_assessments.powertrain",
+        "tableId": "vehicle_safety_assessments",
+        "name": "powertrain",
+        "dataType": "varchar(24)",
+        "default": "",
+        "comment": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 92,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_safety_assessments.body_type": {
+        "id": "vehicle_safety_assessments.body_type",
+        "tableId": "vehicle_safety_assessments",
+        "name": "body_type",
+        "dataType": "varchar(16)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 84,
+          "widthDataType": 100,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_safety_assessments.overall_grade": {
+        "id": "vehicle_safety_assessments.overall_grade",
+        "tableId": "vehicle_safety_assessments",
+        "name": "overall_grade",
+        "dataType": "tinyint unsigned",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 116,
+          "widthDataType": 140,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_safety_assessments.overall_score": {
+        "id": "vehicle_safety_assessments.overall_score",
+        "tableId": "vehicle_safety_assessments",
+        "name": "overall_score",
+        "dataType": "decimal(5,1)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 116,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_safety_assessments.crash_score": {
+        "id": "vehicle_safety_assessments.crash_score",
+        "tableId": "vehicle_safety_assessments",
+        "name": "crash_score",
+        "dataType": "decimal(6,3)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 100,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_safety_assessments.road_user_score": {
+        "id": "vehicle_safety_assessments.road_user_score",
+        "tableId": "vehicle_safety_assessments",
+        "name": "road_user_score",
+        "dataType": "decimal(6,3)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 132,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_safety_assessments.crash_prevention_score": {
+        "id": "vehicle_safety_assessments.crash_prevention_score",
+        "tableId": "vehicle_safety_assessments",
+        "name": "crash_prevention_score",
+        "dataType": "decimal(6,3)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 188,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      },
+      "vehicle_safety_assessments.source_url": {
+        "id": "vehicle_safety_assessments.source_url",
+        "tableId": "vehicle_safety_assessments",
+        "name": "source_url",
+        "dataType": "varchar(500)",
+        "default": "",
+        "comment": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 92,
+          "widthDataType": 108,
+          "widthDefault": 55,
+          "widthComment": 120,
+          "widthDomain": 60
+        }
+      }
+    },
+    "relationshipEntities": {
+      "fk_specs_model": {
+        "id": "fk_specs_model",
+        "identification": true,
+        "relationshipType": 2,
+        "startRelationshipType": 2,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "newcar_models",
+          "columnIds": [
+            "newcar_models.id"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "newcar_models_specs",
+          "columnIds": [
+            "newcar_models_specs.model_id"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 1
+        }
+      },
+      "fk_trims_model": {
+        "id": "fk_trims_model",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "newcar_models",
+          "columnIds": [
+            "newcar_models.id"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 8
+        },
+        "end": {
+          "tableId": "newcar_models_trims",
+          "columnIds": [
+            "newcar_models_trims.model_id"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 4
+        }
+      },
+      "fk_includes_model": {
+        "id": "fk_includes_model",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "newcar_models",
+          "columnIds": [
+            "newcar_models.id"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "newcar_models_includes",
+          "columnIds": [
+            "newcar_models_includes.model_id"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 1
+        }
+      },
+      "fk_includes_trim": {
+        "id": "fk_includes_trim",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "newcar_models_trims",
+          "columnIds": [
+            "newcar_models_trims.trim_pk"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "newcar_models_includes",
+          "columnIds": [
+            "newcar_models_includes.trim_pk"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 1
+        }
+      },
+      "fk_options_model": {
+        "id": "fk_options_model",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "newcar_models",
+          "columnIds": [
+            "newcar_models.id"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "newcar_models_options",
+          "columnIds": [
+            "newcar_models_options.model_id"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 1
+        }
+      },
+      "fk_options_trim": {
+        "id": "fk_options_trim",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "newcar_models_trims",
+          "columnIds": [
+            "newcar_models_trims.trim_pk"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "newcar_models_options",
+          "columnIds": [
+            "newcar_models_options.trim_pk"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 1
+        }
+      },
+      "fk_safety_hotspot_region_spot": {
+        "id": "fk_safety_hotspot_region_spot",
+        "identification": true,
+        "relationshipType": 2,
+        "startRelationshipType": 2,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "traffic_accident_hotspots",
+          "columnIds": [
+            "traffic_accident_hotspots.stat_year",
+            "traffic_accident_hotspots.spot_code"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "safety_hotspot_region",
+          "columnIds": [
+            "safety_hotspot_region.stat_year",
+            "safety_hotspot_region.spot_code"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 1
+        }
+      },
+      "fk_safety_hotspot_reporting_region": {
+        "id": "fk_safety_hotspot_reporting_region",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "safety_region",
+          "columnIds": [
+            "safety_region.province",
+            "safety_region.district"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 4
+        },
+        "end": {
+          "tableId": "safety_hotspot_region",
+          "columnIds": [
+            "safety_hotspot_region.province",
+            "safety_hotspot_region.district"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 8
+        }
+      },
+      "fk_safety_index_region": {
+        "id": "fk_safety_index_region",
+        "identification": true,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "safety_region",
+          "columnIds": [
+            "safety_region.province",
+            "safety_region.district"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 8
+        },
+        "end": {
+          "tableId": "traffic_safety_index",
+          "columnIds": [
+            "traffic_safety_index.province",
+            "traffic_safety_index.district"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 4
+        }
+      }
+    },
+    "indexEntities": {
+      "iihs_safety_ratings.uk_vehicle_model": {
+        "id": "iihs_safety_ratings.uk_vehicle_model",
+        "name": "uk_vehicle_model",
+        "tableId": "iihs_safety_ratings",
+        "indexColumnIds": [
+          "iihs_safety_ratings.uk_vehicle_model.vehicle_type",
+          "iihs_safety_ratings.uk_vehicle_model.model_name"
+        ],
+        "seqIndexColumnIds": [
+          "iihs_safety_ratings.uk_vehicle_model.vehicle_type",
+          "iihs_safety_ratings.uk_vehicle_model.model_name"
+        ],
+        "unique": true
+      },
+      "used_cars_tbl.idx_used_cars_model": {
+        "id": "used_cars_tbl.idx_used_cars_model",
+        "name": "idx_used_cars_model",
+        "tableId": "used_cars_tbl",
+        "indexColumnIds": [
+          "used_cars_tbl.idx_used_cars_model.model_name"
+        ],
+        "seqIndexColumnIds": [
+          "used_cars_tbl.idx_used_cars_model.model_name"
+        ],
+        "unique": false
+      },
+      "used_cars_tbl.idx_used_cars_manufacturer": {
+        "id": "used_cars_tbl.idx_used_cars_manufacturer",
+        "name": "idx_used_cars_manufacturer",
+        "tableId": "used_cars_tbl",
+        "indexColumnIds": [
+          "used_cars_tbl.idx_used_cars_manufacturer.maker"
+        ],
+        "seqIndexColumnIds": [
+          "used_cars_tbl.idx_used_cars_manufacturer.maker"
+        ],
+        "unique": false
+      },
+      "vehicle_fuel_efficiency.idx_vehicle_model": {
+        "id": "vehicle_fuel_efficiency.idx_vehicle_model",
+        "name": "idx_vehicle_model",
+        "tableId": "vehicle_fuel_efficiency",
+        "indexColumnIds": [
+          "vehicle_fuel_efficiency.idx_vehicle_model.brand",
+          "vehicle_fuel_efficiency.idx_vehicle_model.model"
+        ],
+        "seqIndexColumnIds": [
+          "vehicle_fuel_efficiency.idx_vehicle_model.brand",
+          "vehicle_fuel_efficiency.idx_vehicle_model.model"
+        ],
+        "unique": false
+      },
+      "vehicle_fuel_efficiency.idx_fuel_release_year": {
+        "id": "vehicle_fuel_efficiency.idx_fuel_release_year",
+        "name": "idx_fuel_release_year",
+        "tableId": "vehicle_fuel_efficiency",
+        "indexColumnIds": [
+          "vehicle_fuel_efficiency.idx_fuel_release_year.fuel_type",
+          "vehicle_fuel_efficiency.idx_fuel_release_year.release_year"
+        ],
+        "seqIndexColumnIds": [
+          "vehicle_fuel_efficiency.idx_fuel_release_year.fuel_type",
+          "vehicle_fuel_efficiency.idx_fuel_release_year.release_year"
+        ],
+        "unique": false
+      },
+      "newcar_models_trims.idx_trim_model_id": {
+        "id": "newcar_models_trims.idx_trim_model_id",
+        "name": "idx_trim_model_id",
+        "tableId": "newcar_models_trims",
+        "indexColumnIds": [
+          "newcar_models_trims.idx_trim_model_id.model_id"
+        ],
+        "seqIndexColumnIds": [
+          "newcar_models_trims.idx_trim_model_id.model_id"
+        ],
+        "unique": false
+      },
+      "newcar_models_includes.idx_include_model_id": {
+        "id": "newcar_models_includes.idx_include_model_id",
+        "name": "idx_include_model_id",
+        "tableId": "newcar_models_includes",
+        "indexColumnIds": [
+          "newcar_models_includes.idx_include_model_id.model_id"
+        ],
+        "seqIndexColumnIds": [
+          "newcar_models_includes.idx_include_model_id.model_id"
+        ],
+        "unique": false
+      },
+      "newcar_models_includes.idx_include_trim_pk": {
+        "id": "newcar_models_includes.idx_include_trim_pk",
+        "name": "idx_include_trim_pk",
+        "tableId": "newcar_models_includes",
+        "indexColumnIds": [
+          "newcar_models_includes.idx_include_trim_pk.trim_pk"
+        ],
+        "seqIndexColumnIds": [
+          "newcar_models_includes.idx_include_trim_pk.trim_pk"
+        ],
+        "unique": false
+      },
+      "newcar_models_options.idx_option_model_id": {
+        "id": "newcar_models_options.idx_option_model_id",
+        "name": "idx_option_model_id",
+        "tableId": "newcar_models_options",
+        "indexColumnIds": [
+          "newcar_models_options.idx_option_model_id.model_id"
+        ],
+        "seqIndexColumnIds": [
+          "newcar_models_options.idx_option_model_id.model_id"
+        ],
+        "unique": false
+      },
+      "newcar_models_options.idx_option_trim_pk": {
+        "id": "newcar_models_options.idx_option_trim_pk",
+        "name": "idx_option_trim_pk",
+        "tableId": "newcar_models_options",
+        "indexColumnIds": [
+          "newcar_models_options.idx_option_trim_pk.trim_pk"
+        ],
+        "seqIndexColumnIds": [
+          "newcar_models_options.idx_option_trim_pk.trim_pk"
+        ],
+        "unique": false
+      },
+      "traffic_accident_hotspots.idx_hotspot_region_year": {
+        "id": "traffic_accident_hotspots.idx_hotspot_region_year",
+        "name": "idx_hotspot_region_year",
+        "tableId": "traffic_accident_hotspots",
+        "indexColumnIds": [
+          "traffic_accident_hotspots.idx_hotspot_region_year.district_code",
+          "traffic_accident_hotspots.idx_hotspot_region_year.stat_year"
+        ],
+        "seqIndexColumnIds": [
+          "traffic_accident_hotspots.idx_hotspot_region_year.district_code",
+          "traffic_accident_hotspots.idx_hotspot_region_year.stat_year"
+        ],
+        "unique": false
+      },
+      "safety_hotspot_region.idx_safety_hotspot_reporting_region": {
+        "id": "safety_hotspot_region.idx_safety_hotspot_reporting_region",
+        "name": "idx_safety_hotspot_reporting_region",
+        "tableId": "safety_hotspot_region",
+        "indexColumnIds": [
+          "safety_hotspot_region.idx_safety_hotspot_reporting_region.province",
+          "safety_hotspot_region.idx_safety_hotspot_reporting_region.district",
+          "safety_hotspot_region.idx_safety_hotspot_reporting_region.stat_year"
+        ],
+        "seqIndexColumnIds": [
+          "safety_hotspot_region.idx_safety_hotspot_reporting_region.province",
+          "safety_hotspot_region.idx_safety_hotspot_reporting_region.district",
+          "safety_hotspot_region.idx_safety_hotspot_reporting_region.stat_year"
+        ],
+        "unique": false
+      },
+      "traffic_safety_index.idx_safety_index_region_year": {
+        "id": "traffic_safety_index.idx_safety_index_region_year",
+        "name": "idx_safety_index_region_year",
+        "tableId": "traffic_safety_index",
+        "indexColumnIds": [
+          "traffic_safety_index.idx_safety_index_region_year.province",
+          "traffic_safety_index.idx_safety_index_region_year.district",
+          "traffic_safety_index.idx_safety_index_region_year.stat_year"
+        ],
+        "seqIndexColumnIds": [
+          "traffic_safety_index.idx_safety_index_region_year.province",
+          "traffic_safety_index.idx_safety_index_region_year.district",
+          "traffic_safety_index.idx_safety_index_region_year.stat_year"
+        ],
+        "unique": false
+      },
+      "vehicle_safety_assessments.idx_assessment_model": {
+        "id": "vehicle_safety_assessments.idx_assessment_model",
+        "name": "idx_assessment_model",
+        "tableId": "vehicle_safety_assessments",
+        "indexColumnIds": [
+          "vehicle_safety_assessments.idx_assessment_model.brand",
+          "vehicle_safety_assessments.idx_assessment_model.model",
+          "vehicle_safety_assessments.idx_assessment_model.assessment_year"
+        ],
+        "seqIndexColumnIds": [
+          "vehicle_safety_assessments.idx_assessment_model.brand",
+          "vehicle_safety_assessments.idx_assessment_model.model",
+          "vehicle_safety_assessments.idx_assessment_model.assessment_year"
+        ],
+        "unique": false
+      }
+    },
+    "indexColumnEntities": {
+      "iihs_safety_ratings.uk_vehicle_model.vehicle_type": {
+        "id": "iihs_safety_ratings.uk_vehicle_model.vehicle_type",
+        "indexId": "iihs_safety_ratings.uk_vehicle_model",
+        "columnId": "iihs_safety_ratings.vehicle_type",
+        "orderType": 1
+      },
+      "iihs_safety_ratings.uk_vehicle_model.model_name": {
+        "id": "iihs_safety_ratings.uk_vehicle_model.model_name",
+        "indexId": "iihs_safety_ratings.uk_vehicle_model",
+        "columnId": "iihs_safety_ratings.model_name",
+        "orderType": 1
+      },
+      "used_cars_tbl.idx_used_cars_model.model_name": {
+        "id": "used_cars_tbl.idx_used_cars_model.model_name",
+        "indexId": "used_cars_tbl.idx_used_cars_model",
+        "columnId": "used_cars_tbl.model_name",
+        "orderType": 1
+      },
+      "used_cars_tbl.idx_used_cars_manufacturer.maker": {
+        "id": "used_cars_tbl.idx_used_cars_manufacturer.maker",
+        "indexId": "used_cars_tbl.idx_used_cars_manufacturer",
+        "columnId": "used_cars_tbl.maker",
+        "orderType": 1
+      },
+      "vehicle_fuel_efficiency.idx_vehicle_model.brand": {
+        "id": "vehicle_fuel_efficiency.idx_vehicle_model.brand",
+        "indexId": "vehicle_fuel_efficiency.idx_vehicle_model",
+        "columnId": "vehicle_fuel_efficiency.brand",
+        "orderType": 1
+      },
+      "vehicle_fuel_efficiency.idx_vehicle_model.model": {
+        "id": "vehicle_fuel_efficiency.idx_vehicle_model.model",
+        "indexId": "vehicle_fuel_efficiency.idx_vehicle_model",
+        "columnId": "vehicle_fuel_efficiency.model",
+        "orderType": 1
+      },
+      "vehicle_fuel_efficiency.idx_fuel_release_year.fuel_type": {
+        "id": "vehicle_fuel_efficiency.idx_fuel_release_year.fuel_type",
+        "indexId": "vehicle_fuel_efficiency.idx_fuel_release_year",
+        "columnId": "vehicle_fuel_efficiency.fuel_type",
+        "orderType": 1
+      },
+      "vehicle_fuel_efficiency.idx_fuel_release_year.release_year": {
+        "id": "vehicle_fuel_efficiency.idx_fuel_release_year.release_year",
+        "indexId": "vehicle_fuel_efficiency.idx_fuel_release_year",
+        "columnId": "vehicle_fuel_efficiency.release_year",
+        "orderType": 1
+      },
+      "newcar_models_trims.idx_trim_model_id.model_id": {
+        "id": "newcar_models_trims.idx_trim_model_id.model_id",
+        "indexId": "newcar_models_trims.idx_trim_model_id",
+        "columnId": "newcar_models_trims.model_id",
+        "orderType": 1
+      },
+      "newcar_models_includes.idx_include_model_id.model_id": {
+        "id": "newcar_models_includes.idx_include_model_id.model_id",
+        "indexId": "newcar_models_includes.idx_include_model_id",
+        "columnId": "newcar_models_includes.model_id",
+        "orderType": 1
+      },
+      "newcar_models_includes.idx_include_trim_pk.trim_pk": {
+        "id": "newcar_models_includes.idx_include_trim_pk.trim_pk",
+        "indexId": "newcar_models_includes.idx_include_trim_pk",
+        "columnId": "newcar_models_includes.trim_pk",
+        "orderType": 1
+      },
+      "newcar_models_options.idx_option_model_id.model_id": {
+        "id": "newcar_models_options.idx_option_model_id.model_id",
+        "indexId": "newcar_models_options.idx_option_model_id",
+        "columnId": "newcar_models_options.model_id",
+        "orderType": 1
+      },
+      "newcar_models_options.idx_option_trim_pk.trim_pk": {
+        "id": "newcar_models_options.idx_option_trim_pk.trim_pk",
+        "indexId": "newcar_models_options.idx_option_trim_pk",
+        "columnId": "newcar_models_options.trim_pk",
+        "orderType": 1
+      },
+      "traffic_accident_hotspots.idx_hotspot_region_year.district_code": {
+        "id": "traffic_accident_hotspots.idx_hotspot_region_year.district_code",
+        "indexId": "traffic_accident_hotspots.idx_hotspot_region_year",
+        "columnId": "traffic_accident_hotspots.district_code",
+        "orderType": 1
+      },
+      "traffic_accident_hotspots.idx_hotspot_region_year.stat_year": {
+        "id": "traffic_accident_hotspots.idx_hotspot_region_year.stat_year",
+        "indexId": "traffic_accident_hotspots.idx_hotspot_region_year",
+        "columnId": "traffic_accident_hotspots.stat_year",
+        "orderType": 1
+      },
+      "safety_hotspot_region.idx_safety_hotspot_reporting_region.province": {
+        "id": "safety_hotspot_region.idx_safety_hotspot_reporting_region.province",
+        "indexId": "safety_hotspot_region.idx_safety_hotspot_reporting_region",
+        "columnId": "safety_hotspot_region.province",
+        "orderType": 1
+      },
+      "safety_hotspot_region.idx_safety_hotspot_reporting_region.district": {
+        "id": "safety_hotspot_region.idx_safety_hotspot_reporting_region.district",
+        "indexId": "safety_hotspot_region.idx_safety_hotspot_reporting_region",
+        "columnId": "safety_hotspot_region.district",
+        "orderType": 1
+      },
+      "safety_hotspot_region.idx_safety_hotspot_reporting_region.stat_year": {
+        "id": "safety_hotspot_region.idx_safety_hotspot_reporting_region.stat_year",
+        "indexId": "safety_hotspot_region.idx_safety_hotspot_reporting_region",
+        "columnId": "safety_hotspot_region.stat_year",
+        "orderType": 1
+      },
+      "traffic_safety_index.idx_safety_index_region_year.province": {
+        "id": "traffic_safety_index.idx_safety_index_region_year.province",
+        "indexId": "traffic_safety_index.idx_safety_index_region_year",
+        "columnId": "traffic_safety_index.province",
+        "orderType": 1
+      },
+      "traffic_safety_index.idx_safety_index_region_year.district": {
+        "id": "traffic_safety_index.idx_safety_index_region_year.district",
+        "indexId": "traffic_safety_index.idx_safety_index_region_year",
+        "columnId": "traffic_safety_index.district",
+        "orderType": 1
+      },
+      "traffic_safety_index.idx_safety_index_region_year.stat_year": {
+        "id": "traffic_safety_index.idx_safety_index_region_year.stat_year",
+        "indexId": "traffic_safety_index.idx_safety_index_region_year",
+        "columnId": "traffic_safety_index.stat_year",
+        "orderType": 1
+      },
+      "vehicle_safety_assessments.idx_assessment_model.brand": {
+        "id": "vehicle_safety_assessments.idx_assessment_model.brand",
+        "indexId": "vehicle_safety_assessments.idx_assessment_model",
+        "columnId": "vehicle_safety_assessments.brand",
+        "orderType": 1
+      },
+      "vehicle_safety_assessments.idx_assessment_model.model": {
+        "id": "vehicle_safety_assessments.idx_assessment_model.model",
+        "indexId": "vehicle_safety_assessments.idx_assessment_model",
+        "columnId": "vehicle_safety_assessments.model",
+        "orderType": 1
+      },
+      "vehicle_safety_assessments.idx_assessment_model.assessment_year": {
+        "id": "vehicle_safety_assessments.idx_assessment_model.assessment_year",
+        "indexId": "vehicle_safety_assessments.idx_assessment_model",
+        "columnId": "vehicle_safety_assessments.assessment_year",
+        "orderType": 1
+      }
+    },
+    "memoEntities": {
+      "lookup_relationships": {
+        "id": "lookup_relationships",
+        "value": "화면 조회에서 연결하는 관계\n\n• 중고차 ↔ 기준 차량: 제조사·모델명 일치\n• IIHS ↔ 차량: 브랜드·모델명 매칭\n• 차량안전평가 ↔ 차량: 제조사·모델명으로 차체 형태 조회",
+        "groupId": "carsdb",
+        "ui": {
+          "x": 920,
+          "y": 275,
+          "zIndex": 30,
+          "width": 370,
+          "height": 165,
+          "color": ""
+        }
+      }
+    },
+    "tableGroupEntities": {
+      "carsdb": {
+        "id": "carsdb",
+        "name": "carsdb",
+        "color": "#2563eb",
+        "ui": {
+          "x": 20,
+          "y": 35,
+          "width": 1305,
+          "height": 1275,
+          "zIndex": 1
+        }
+      },
+      "safetydb": {
+        "id": "safetydb",
+        "name": "safetydb",
+        "color": "#0f766e",
+        "ui": {
+          "x": 1375,
+          "y": 35,
+          "width": 875,
+          "height": 1275,
+          "zIndex": 2
+        }
+      }
+    }
+  }
+}
