@@ -4,10 +4,16 @@ from pathlib import Path
 
 import streamlit as st
 
-from database import DatabaseError, load_data
+from database import DatabaseError
 from faq import render_faq
 from insurance import insurance_search
-from traffic_safety import render_traffic_safety
+from traffic_safety import (
+    show_accident_patterns,
+    show_accident_regions,
+    show_local_safety,
+    show_road_risk,
+    show_traffic_safety_index,
+)
 from ui_components import apply_button_styles
 from vehicle_safety import kncap_search, ratings_search
 from vehicles import efficiency_search, new_search, used_search
@@ -16,13 +22,19 @@ from vehicles import efficiency_search, new_search, used_search
 SITE_TITLE = "차사(고는 싶고...) 차사(고는 싫고...)"
 SITE_LOGO = Path(__file__).resolve().parent / "static" / "chasachasa-logo.png"
 # 홈 선택지의 이동 대상·아이콘·문구 정의
-TOPICS = (
+PURCHASE_TOPICS = (
     ("new", "directions_car", "신차 구매를 생각 중이에요."),
     ("used", "key", "중고차 구매를 생각 중이에요."),
     ("iihs", "shield", "안전한 차 뭐가 있을까요?"),
     ("efficiency", "speed", "연비 좋은 차 뭐가 있나요?"),
-    ("insurance", "verified_user", "보험료가 저렴한 차량을 찾고 싶어요"),
-    ("accidents", "location_on", "우리동네 도로가 안전한지 궁금해요."),
+    ("insurance", "verified_user", "보험료가 저렴한 차량을 찾고 싶어요."),
+)
+TRAFFIC_TOPICS = (
+    ("accidents", "location_on", "우리동네 교통안전 둘러볼까요?"),
+    ("novice_accidents", "person", "초보운전자들의 사고 현황을 알고 싶어요."),
+    ("road_risk", "warning", "위험도 높은 도로구간은 어디인가요?"),
+    ("accident_regions", "map", "사고가 많이 일어나는 지역이 따로 있나요?"),
+    ("traffic_safety_index", "analytics", "우리 지역은 안전한가요?"),
 )
 PAGE_TITLES = {
     "new": ("신차 구매 정보", "모델별 가격, 제원과 트림을 찾아보세요."),
@@ -31,7 +43,11 @@ PAGE_TITLES = {
     "kncap_vehicles": ("KNCAP 차량 조회", "평가 차량과 연결된 국내 신차 모델과 중고차 매물을 찾아보세요."),
     "efficiency": ("연비·전비 비교", "같은 단위의 공시 효율을 비교해 보세요."),
     "insurance": ("자동차 보험등급", "등급을 비교하고 연간 자동차보험 참조 순보험료를 계산해 보세요."),
-    "accidents": ("지역별 교통사고 정보", "사고다발지역과 교통안전지수를 찾아보세요."),
+    "accidents": ("우리 동네 교통안전", "시군구별 사고 통계와 사고다발지점, 교통안전지수를 확인해 보세요."),
+    "novice_accidents": ("초보운전자 사고 패턴", "운전 경력 1년 미만의 사고 현황과 전국 교차 통계를 살펴보세요."),
+    "road_risk": ("위험도가 높은 도로구간", "위험도가 높은 도로구간을 지도에서 확인해 보세요."),
+    "accident_regions": ("사고다발지역과 시도별 중대사고", "전국 사고다발지점과 시도별 중대사고 집계를 살펴보세요."),
+    "traffic_safety_index": ("교통안전지수", "지역별 교통안전 점수와 등급을 비교해 보세요."),
     "browse": ("직접 둘러보기", "관심 있는 데이터와 검색 조건을 골라보세요."),
     "faq": ("자주 묻는 질문", "자동차 FAQ와 공공기관의 차량 구매 팁을 찾아보세요."),
 }
@@ -75,31 +91,23 @@ def heading(title: str, description: str) -> None:
 
 def home_page() -> None:
     st.space(4)
-    with st.container(gap="xxsmall"):
-        st.markdown(":orange[**차량 구매를 생각 중이신가요?**]", text_alignment="center", width="stretch")
-        st.title("어떤 정보가 필요하신가요?", anchor=False, text_alignment="center")
+    st.title("어떤 정보가 필요하신가요?", anchor=False, text_alignment="center")
 
-    # 선택지 위에 홈 집계 표시 영역 확보
-    counts_slot = st.container(border=True)
-    st.html('<style>.st-key-home_topics [data-testid="stGridCell"] { padding-block: 12px; }</style>')
-    topics = st.grid(2, min_column_width=126, border=True, vertical_alignment="center", key="home_topics")
-    for page, icon, title in TOPICS:
-        with topics.cell():
-            nav_button(
-                f"**{title}**", page, key=f"topic_button_{page}", icon=f":material/{icon}:",
-                type="tertiary", width="stretch", wrap=True,
-            )
+    topic_grid = st.grid(2, min_column_width=340, border=True)
+    for title, topics in (("차사고는 싶고...", PURCHASE_TOPICS), ("차사고는 싫고...", TRAFFIC_TOPICS)):
+        with topic_grid.cell(), st.container(gap="xsmall"):
+            st.subheader(title, anchor=False, text_alignment="center")
+            for page, icon, label in topics:
+                nav_button(
+                    f"**{label}**", page, key=f"topic_button_{page}", icon=f":material/{icon}:",
+                    type="tertiary", width="stretch", wrap=True,
+                )
 
     with st.container(horizontal=True, horizontal_alignment="center"):
         nav_button(
             "**직접 둘러보기**", "browse", key="home_browse_button", type="primary",
             icon=":material/arrow_forward:", width=324,
         )
-    with counts_slot:
-        counts = load_data("counts").iloc[0]
-        with st.grid(3, min_column_width=65, gap="xsmall"):
-            for label, column in (("제조사", "makers"), (counts["model_label"], "models"), ("중고차 매물", "used_listings")):
-                st.markdown(f"{label} **{counts[column]:,}**", text_alignment="center", width="stretch")
 
 
 # 자료 종류에 따른 직접 둘러보기 화면 분기
@@ -108,7 +116,13 @@ def browse_page() -> None:
         "검색 대상", ["자동차", "교통사고 현황"], default="자동차", required=True, key="browse_subject",
     )
     if subject == "교통사고 현황":
-        render_traffic_safety("browse_traffic")
+        topics = st.grid(2, min_column_width=340, gap="xsmall")
+        for page, icon, _ in TRAFFIC_TOPICS:
+            with topics.cell():
+                nav_button(
+                    PAGE_TITLES[page][0], page, key=f"browse_traffic_{page}", icon=f":material/{icon}:",
+                    type="tertiary", width="stretch", wrap=True,
+                )
         return
     kind = st.segmented_control(
         "조회 항목", ["신차", "중고차", "전기차", "연비·전비"], default="신차", required=True, key="browse_kind",
@@ -194,7 +208,11 @@ ROUTES = {
     "kncap_vehicles": kncap_vehicle_page,
     "efficiency": lambda: efficiency_search("efficiency"),
     "insurance": insurance_search,
-    "accidents": lambda: render_traffic_safety("traffic"),
+    "accidents": lambda: show_local_safety("traffic"),
+    "novice_accidents": lambda: show_accident_patterns("novice_accidents"),
+    "road_risk": lambda: show_road_risk("road_risk"),
+    "accident_regions": lambda: show_accident_regions("accident_regions"),
+    "traffic_safety_index": lambda: show_traffic_safety_index("traffic_safety_index"),
     "browse": browse_page,
     "faq": render_faq,
 }

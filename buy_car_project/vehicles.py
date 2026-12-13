@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import re
 
 import pandas as pd
 import streamlit as st
@@ -19,7 +18,6 @@ NEW_CLASS = {
     "fcev": "수소차", "kei-ev": "경형 전기차", "ev-truck": "전기 화물차",
 }
 ELECTRIC_CLASS = {"ev", "kei-ev", "ev-truck"}
-MAKER_ALIASES = {"테슬라": "tesla", "토요타": "toyota", "벤츠": "mercedesbenz", "지프": "jeep", "볼보": "volvo"}
 # 공시 효율의 연료·비교 단위별 분류
 EFFICIENCY_GROUPS = {
     "연비 · km/ℓ": ["휘발유", "경유", "LPG"],
@@ -27,28 +25,6 @@ EFFICIENCY_GROUPS = {
     "수소 연비 · km/kg": ["수소"],
     "플러그인 하이브리드 · 공시값": ["전기+휘발유"],
 }
-
-
-# 제조사 별칭과 모델 표기 차이를 정리한 연결 키 생성
-def identity_key(maker: str, model: str) -> tuple[str, str]:
-    maker = re.sub(r"[^\w]", "", maker.casefold())
-    model = re.split(r"_\d+세대|_lx[23]", model.casefold(), maxsplit=1)[0]
-    return MAKER_ALIASES.get(maker, maker), re.sub(r"[^\w]", "", model)
-
-
-# 안전평가 자료와 모델을 연결해 차체 형태 보완
-def add_body_types(data: pd.DataFrame) -> pd.DataFrame:
-    assessment = load_data("body_types")
-    matches = {
-        identity_key(row.maker, row.model): row.body_type
-        for row in assessment.itertuples() if pd.notna(row.maker) and pd.notna(row.model)
-    }
-    result = data.copy()
-    result["body_type"] = [
-        matches.get(identity_key(str(maker), str(model)), "미분류")
-        for maker, model in result[["maker", "model"]].itertuples(index=False, name=None)
-    ]
-    return result
 
 
 def keyword_input(key: str) -> str:
@@ -63,19 +39,14 @@ def displacement_bands(data: pd.Series) -> pd.Series:
     ).astype("string")
 
 
-# 제조사부터 차체 형태까지 앞 조건에 맞춘 선택지 구성
+# 제조사·모델·차종 선택지를 앞 조건에 맞춰 구성
 def filter_vehicles(data: pd.DataFrame, key: str, class_column: str, *, split_types: bool = False) -> pd.DataFrame:
-    has_body_types = data["body_type"].ne("미분류").any()
     maker = filter_choice("제조사", data["maker"], f"{key}_maker")
     data = match_choice(data, "maker", maker)
     model = filter_choice("모델", data["model"], f"{key}_model_{maker}")
     data = match_choice(data, "model", model)
     vehicle_class = filter_choice("차종", data[class_column], f"{key}_class", multiple_labels=split_types)
-    data = match_choice(data, class_column, vehicle_class, multiple_labels=split_types)
-    if not has_body_types:
-        return data
-    body = filter_choice("차체 형태", data["body_type"], f"{key}_body")
-    return match_choice(data, "body_type", body)
+    return match_choice(data, class_column, vehicle_class, multiple_labels=split_types)
 
 
 # 신차 모델 검색과 카탈로그 미제공 시 공시 자료로 대체
@@ -101,7 +72,6 @@ def new_search(key: str, *, electric: bool = False, model_ids: tuple[str, ...] |
             keyword = keyword_input(key)
             if not st.toggle("판매 종료 모델 포함", key=f"{key}_discontinued"):
                 data = data[data["discontinued"].ne(1)]
-        data = add_body_types(data)
         data["vehicle_type"] = data["vehicle_class"].replace(NEW_CLASS)
         # 동력원 기준 차종에 배기량 정보가 있는 경우에만 배기량 구간 추가
         size = displacement_bands(data["displacement"])
@@ -115,7 +85,7 @@ def new_search(key: str, *, electric: bool = False, model_ids: tuple[str, ...] |
     show_table(
         data, {
             "maker": "제조사", "model": "모델", "fuel": "연료", "vehicle_type": "차종",
-            "body_type": "차체 형태", "model_year": "연식", "min_price": "최저 트림가 (만원)",
+            "model_year": "연식", "min_price": "최저 트림가 (만원)",
         },
         key, lambda row: show_new_detail(row, key), view_help="차량 제원과 트림별 가격·선택품목을 볼 수 있어요.",
         sort_column=column, ascending=ascending, unit="개 모델",
@@ -138,12 +108,12 @@ def published_vehicle_search(key: str, *, electric: bool) -> None:
             data = data[data["release_year"].eq(year)]
         keyword = keyword_input(key)
         data = match_text(data, keyword, ["maker", "model", "fuel", "powertrain"])
-        data = filter_vehicles(add_body_types(data), key, "vehicle_class")
+        data = filter_vehicles(data, key, "vehicle_class")
         data, column, ascending = sort_rows(data, {"출시연도": "release_year", "모델명": "model"}, key)
     show_table(
         data, {
             "maker": "제조사", "model": "공시 모델명", "fuel": "연료", "vehicle_class": "차종",
-            "body_type": "차체 형태", "release_year": "출시연도",
+            "release_year": "출시연도",
         },
         key, show_efficiency_detail, view_help="공시 차량의 효율과 제원을 볼 수 있어요.",
         sort_column=column, ascending=ascending, unit="개 공시 항목",
@@ -219,7 +189,6 @@ def used_search(
         data = data[data["fuel"].eq("전기")]
     with filter_bar():
         keyword = keyword_input(key)
-        data = add_body_types(data)
         data["vehicle_type"] = data["vehicle_types"].fillna("미분류")
         data = match_text(data, keyword, ["maker", "model", "trim", "title", "fuel", "region"])
         data = filter_vehicles(data, key, "vehicle_type", split_types=True)
@@ -270,7 +239,7 @@ def efficiency_search(key: str) -> None:
     with filter_bar():
         keyword = keyword_input(key)
         data = load_data("efficiency").set_index("id")
-        data = add_body_types(data[data["fuel"].isin(EFFICIENCY_GROUPS[group])])
+        data = data.loc[data["fuel"].isin(EFFICIENCY_GROUPS[group])].copy()
         size = displacement_bands(data["displacement"])
         data["vehicle_type"] = data["vehicle_class"] + size.fillna("").map(lambda value: f" / {value}" if value else "")
         data = match_text(data, keyword, ["maker", "model", "fuel", "powertrain"])

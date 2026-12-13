@@ -226,20 +226,3 @@ CREATE TABLE `traffic_safety_index` (
   CONSTRAINT `ck_safety_index_scores` CHECK (((`overall_score` between 0 and 100) and (`commercial_vehicle_score` between 0 and 100) and (`bicycle_motorcycle_score` between 0 and 100) and (`pedestrian_score` between 0 and 100) and (`vulnerable_user_score` between 0 and 100) and (`driver_score` between 0 and 100) and (`road_environment_score` between 0 and 100)))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_cs;
 
-CREATE TABLE `vehicle_safety_assessments` (
-  `assessment_year` smallint unsigned NOT NULL,
-  `brand` varchar(80) COLLATE utf8mb4_0900_as_cs NOT NULL,
-  `model` varchar(120) COLLATE utf8mb4_0900_as_cs NOT NULL,
-  `powertrain` varchar(24) COLLATE utf8mb4_0900_as_cs NOT NULL,
-  `body_type` varchar(16) COLLATE utf8mb4_0900_as_cs NOT NULL,
-  `overall_grade` tinyint unsigned NOT NULL,
-  `overall_score` decimal(5,1) NOT NULL,
-  `crash_score` decimal(6,3) NOT NULL,
-  `road_user_score` decimal(6,3) NOT NULL,
-  `crash_prevention_score` decimal(6,3) NOT NULL,
-  `source_url` varchar(500) COLLATE utf8mb4_0900_as_cs NOT NULL,
-  PRIMARY KEY (`assessment_year`,`brand`,`model`,`powertrain`),
-  KEY `idx_assessment_model` (`brand`,`model`,`assessment_year`),
-  CONSTRAINT `ck_safety_vehicle_grade` CHECK ((`overall_grade` between 1 and 5)),
-  CONSTRAINT `ck_safety_vehicle_scores` CHECK (((`overall_score` between 0 and 101) and (`crash_score` between 0 and 61) and (`road_user_score` between 0 and 20) and (`crash_prevention_score` between 0 and 20)))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_cs;
