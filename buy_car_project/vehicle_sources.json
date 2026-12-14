@@ -1,0 +1,16 @@
+[
+  {"brand":"현대","lineup":"https://www.hyundai.com/kr/ko/e/all-vehicles","model_path":"/vehicles/[^/]+/(?:intro|price|specification|spec|highlight)/?$"},
+  {"brand":"기아","lineup":"https://www.kia.com/kr/vehicles","extra_lineups":["https://www.kia.com/kr/vehicles/pbv","https://www.kia.com/kr/vehicles/sedan","https://www.kia.com/kr/vehicles/rv","https://www.kia.com/kr/vehicles/commercial"],"model_path":"/kr/vehicles/[^/]+(?:/(?:features|specification|price))?/?$"},
+  {"brand":"제네시스","lineup":"https://www.genesis.com/kr/ko/sitemap.html","model_path":"/models/(?:[a-z0-9-]+/)*(?:specs|specifications)(?:\\.html)?/?$|/models/(?:g[789]0|gv[678]0|electrified-[a-z0-9-]+|gv60-magma)(?:\\.html)?/?$"},
+  {"brand":"쉐보레","lineup":"https://www.chevrolet.co.kr/e-catalog-price-list","model_path":"/(?:cuvs|suvs|trucks|electric|performance|cars)/[^/]+/?$"},
+  {"brand":"쌍용(KGM)","lineup":"https://www.kg-mobility.com/pr/model","model_path":"/pr/model/show-room/[0-9]+/?$"},
+  {"brand":"르노","lineup":"https://www.renault.co.kr/brochures.html","model_path":"/(?:hybrid-cars|electric-cars|cars|suv|commercial-cars|gasoline-cars)/[^/]+\\.html$"},
+  {"brand":"테슬라","lineup":"https://www.tesla.com/ko_kr","model_path":"/ko_kr/(?:model[s3xy]|modelyl|cybertruck)/?$"},
+  {"brand":"아우디","lineup":"https://www.audi.co.kr/ko/models/","model_path":"/ko/models/[^/]+/[^/]+/?$"},
+  {"brand":"벤츠","lineup":"https://www.mercedes-benz.co.kr/passengercars/models.html","model_path":"/passengercars/models/[^/]+/[^/]+/(?:overview|technical-data)\\.html$"},
+  {"brand":"BMW","lineup":"https://www.bmw.co.kr/ko/all-models.html","model_path":"/ko/all-models/(?:[^/]+/)+(?:[a-z]+-overview|overview|bmw-[^/]+|technical-data)\\.html$"},
+  {"brand":"폭스바겐","lineup":"https://www.volkswagen.co.kr/ko/models.html","model_path":"/ko/(?:models|model)/[^/]+\\.html$"},
+  {"brand":"혼다","lineup":"https://auto.hondakorea.co.kr/","model_path":"/(?:automobile/)?(?:models?|cars?)/[^/]+/?$"},
+  {"brand":"토요타","lineup":"https://www.toyota.co.kr/","model_path":"/models/[^/]+/?$"},
+  {"brand":"렉서스","lineup":"https://www.lexus.co.kr/build-your-car/select/","extra_lineups":["https://www.lexus.co.kr/","https://www.lexus.co.kr/service/car-info/manual/"],"model_path":"/models/[^/]+/?$"}
+]

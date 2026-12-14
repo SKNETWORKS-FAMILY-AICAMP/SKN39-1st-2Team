@@ -1,25 +1,56 @@
 # 🚗 차사차사
 
-**SKN 39기 2팀 1차 프로젝트**
-
-차사차사는 신차 제원과 중고차 매물을 검색하고, 공시 연비·전비, IIHS·KNCAP 차량 안전 평가, 자동차보험 참조 순보험료, 지역별 교통안전 정보를 함께 살펴보는 Streamlit 자동차 구매 가이드입니다.
+**SKN FAMILY AI CAMP 39기 2팀 1차 프로젝트**
+- 다양한 조건 하에서 차량을 검색 및 비교하고, 차량과 도로의 안전 정보까지 살펴볼 수 있는 자동차 구매 가이드
 
 ## 🎥 시연 영상
 
-**"추가 예정"**
+[배포 웹앱](https://chasachasa.fly.dev/)에서 실제 데이터를 조회하는 화면을 담았습니다.
+
+### 홈 왼쪽 · 차사고는 싶고...
+
+| 페이지 | 시연 영상 |
+| --- | --- |
+| 신차 구매 정보 | 아이오닉 5 검색부터 신차 제원 확인까지 ([GIF](docs/demo/guide/01-new-search-specs.gif) · [MP4](docs/demo/guide/01-new-search-specs.mp4))<br>신차 트림 가격과 선택품목 확인 ([GIF](docs/demo/guide/02-new-trim-options.gif) · [MP4](docs/demo/guide/02-new-trim-options.mp4)) |
+| 중고차 매물 검색 | 중고차를 예산과 주행거리로 좁히기 ([GIF](docs/demo/guide/03-used-filter.gif) · [MP4](docs/demo/guide/03-used-filter.mp4))<br>중고차 매물 상세와 판매 원문 링크 ([GIF](docs/demo/guide/04-used-listing.gif) · [MP4](docs/demo/guide/04-used-listing.mp4)) |
+| 안전한 차 찾기 | IIHS 수상 차량을 찾고 연결 신차 열기 ([GIF](docs/demo/guide/05-safety-iihs.gif) · [MP4](docs/demo/guide/05-safety-iihs.mp4))<br>KNCAP 평가 점수와 연결 매물 확인 ([GIF](docs/demo/guide/06-safety-kncap.gif) · [MP4](docs/demo/guide/06-safety-kncap.mp4)) |
+| 연비·전비 비교 | 쏘렌토의 복합·도심·고속도로 연비 비교 ([GIF](docs/demo/guide/07-efficiency-fuel.gif) · [MP4](docs/demo/guide/07-efficiency-fuel.mp4))<br>전기차 전비와 1회 충전 주행거리 확인 ([GIF](docs/demo/guide/08-efficiency-electric.gif) · [MP4](docs/demo/guide/08-efficiency-electric.mp4)) |
+| 자동차 보험등급 | 아반떼 모델별 자동차 보험등급 조회 ([GIF](docs/demo/guide/09-insurance-grade.gif) · [MP4](docs/demo/guide/09-insurance-grade.mp4))<br>연간 참조 순보험료와 담보별 금액 확인 ([GIF](docs/demo/guide/10-insurance-premium.gif) · [MP4](docs/demo/guide/10-insurance-premium.mp4)) |
+
+### 홈 오른쪽 · 차사고는 싫고...
+
+| 페이지 | 시연 영상 |
+| --- | --- |
+| 우리 동네 교통안전 | 마포구 연도별 사고와 부상자 추이 확인 ([GIF](docs/demo/guide/11-local-trends.gif) · [MP4](docs/demo/guide/11-local-trends.mp4))<br>도로 형태와 가해 차종별 사고 비교 ([GIF](docs/demo/guide/12-local-breakdowns.gif) · [MP4](docs/demo/guide/12-local-breakdowns.mp4))<br>사고다발지점과 지역 교통안전 등급 확인 ([GIF](docs/demo/guide/13-local-map-index.gif) · [MP4](docs/demo/guide/13-local-map-index.mp4)) |
+| 초보운전자 사고 패턴 | 초보운전자 사고를 성별과 시간대별로 조회 ([GIF](docs/demo/guide/14-novice-filters.gif) · [MP4](docs/demo/guide/14-novice-filters.mp4))<br>전국 사고 교차 통계를 히트맵으로 비교 ([GIF](docs/demo/guide/15-novice-heatmap.gif) · [MP4](docs/demo/guide/15-novice-heatmap.mp4)) |
+| 위험도가 높은 도로구간 | 연도별 위험도 상위 도로구간 조회 ([GIF](docs/demo/guide/16-roads-year-map.gif) · [MP4](docs/demo/guide/16-roads-year-map.mp4))<br>위험도로 구간별 사고 건수와 지도 확대 ([GIF](docs/demo/guide/17-roads-segment-detail.gif) · [MP4](docs/demo/guide/17-roads-segment-detail.mp4)) |
+| 사고다발지역과 시도별 중대사고 | 전국 지도에서 서울 종로 사고다발지점 찾기 ([GIF](docs/demo/guide/18-hotspots-map.gif) · [MP4](docs/demo/guide/18-hotspots-map.mp4))<br>사고다발지점 표·상세·그래프 확인 ([GIF](docs/demo/guide/19-hotspots-table-chart.gif) · [MP4](docs/demo/guide/19-hotspots-table-chart.mp4))<br>시도별 중대사고 누적 건수 비교 ([GIF](docs/demo/guide/20-hotspots-serious-accidents.gif) · [MP4](docs/demo/guide/20-hotspots-serious-accidents.mp4)) |
+| 교통안전지수 | 보행자 교통안전지수를 지도에서 조회 ([GIF](docs/demo/guide/21-index-map.gif) · [MP4](docs/demo/guide/21-index-map.mp4))<br>교통안전지수 점수표와 시군구 상세 보기 ([GIF](docs/demo/guide/22-index-table.gif) · [MP4](docs/demo/guide/22-index-table.mp4))<br>서울 시군구의 교통안전 점수 비교 ([GIF](docs/demo/guide/23-index-chart.gif) · [MP4](docs/demo/guide/23-index-chart.mp4)) |
+
+### 직접 둘러보기
+
+| 페이지 | 시연 영상 |
+| --- | --- |
+| 직접 둘러보기 | 직접 둘러보기에서 전기차를 바로 검색 ([GIF](docs/demo/guide/24-browse-electric.gif) · [MP4](docs/demo/guide/24-browse-electric.mp4))<br>직접 둘러보기에서 교통안전 메뉴 열기 ([GIF](docs/demo/guide/25-browse-traffic.gif) · [MP4](docs/demo/guide/25-browse-traffic.mp4)) |
+
+### FAQ
+
+| 페이지 | 시연 영상 |
+| --- | --- |
+| 자주 묻는 질문 | 자동차 질문 검색과 답변 확인 ([GIF](docs/demo/guide/26-faq-search-answer.gif) · [MP4](docs/demo/guide/26-faq-search-answer.mp4))<br>공공기관 차량 구매 팁과 출처 확인 ([GIF](docs/demo/guide/27-faq-buying-tips.gif) · [MP4](docs/demo/guide/27-faq-buying-tips.mp4)) |
+
 
 ## 👥 팀 소개
 
 | 이름 | 역할 | GitHub |
 | --- | --- | --- |
-|   |   |   |
-|   |   |   |
-|   |   |   |
-|   |   |   |
+| 박성훈 (Team Leader) | DB 구축 전반, 프로젝트 진행 감독, 신차 데이터 수집 및 테이블 구축  | https://github.com/4779conan  |
+| 조영남 | 도로 안전 관련 데이터 수집 및 테이블 구축  | https://github.com/zerobbangboy  |
+| 이은조  | 차량 구매 팁 및 FAQ 자료 수집  | https://github.com/2eunjo  |
+| 김진원  | 차량 안전평가 관련 데이터 수집 및 테이블 구축  | https://github.com/ueneew92-sys  |
+| 최정호  | 중고차 관련 데이터 수집, streamlit ui 설계 및 웹앱 배포  | https://github.com/yd9875  |
 
 ## 📌 프로젝트 개요
-
-차량 구매를 준비할 때 가격과 제원은 제조사별로, 매물은 유통 사이트별로, 안전등급과 교통안전 통계는 평가 기관별로 찾아봐야 합니다. 이 프로젝트는 구매 후보를 고르고, 유지비와 안전 정보를 함께 검토할 수 있도록 검색 화면을 구성했습니다.
 
 - **차량 후보 고르기** · 신차, 중고차, 전기차를 제조사·모델·차종으로 검색하고 매물은 예산과 주행거리로 좁힙니다.
 - **비교 기준 확인하기** · 차량별 공시 효율, IIHS 수상 이력, KNCAP 평가 결과, 차량모델 보험등급을 비교합니다. 각 자료는 평가 연식, 단위, 조사 조건과 함께 확인할 수 있습니다.
@@ -243,10 +274,4 @@ fly deploy --remote-only --ha=false
 | 교통안전지수 지도에 일부 지역이 표시되지 않습니다. | 선택한 연도·지역의 DB 자료와 시군구 경계 파일의 행정구역 이름이 연결되는지 확인합니다. |
 | FAQ 및 구매 팁이 로드되지 않습니다. | `buy_car_project/data/`의 두 CSV와 컬럼 이름을 확인합니다. |
 
-## 📎 발표 및 후속 문서
 
-| 자료 | 상태 |
-| --- | --- |
-| 주요 화면 캡처와 시연 영상 | **"추가 예정"** |
-| 요구사항 명세서와 화면설계 | **"추가 예정"** · [요구사항](buy_car_project/docs/요구사항.md) · [화면설계](buy_car_project/docs/화면설계.md) |
-| 향후 개선 방향 및 팀 회고 | **"추가 예정"** |

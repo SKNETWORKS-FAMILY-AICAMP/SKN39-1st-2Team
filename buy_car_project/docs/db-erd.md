@@ -1,6 +1,8 @@
 # 데이터베이스 ERD
 
-2026년 12월 14일 기준으로 `database.py`에서 참조하는 **MySQL 테이블 26개와 실제 외래 키 28개**를 확인했습니다. ERD는 PK·FK와 화면에 쓰이는 주요 컬럼을 보여 줍니다. 여러 필드에 표시된 `PK`는 하나의 복합 기본 키입니다. [조회 코드](../database.py)
+- **확인 기준** · 2026년 12월 14일, `database.py`가 참조하는 MySQL 테이블 26개와 외래 키 28개. [조회 코드](../database.py)
+- **표시 범위** · 기본 키(PK), 외래 키(FK), 화면에서 사용하는 주요 컬럼
+- **복합 기본 키** · 같은 테이블에서 `PK`로 표시된 여러 컬럼을 묶은 하나의 키
 
 - [물리 ERD · MySQL 외래 키](#물리-erd)
 - [조회 관계도 · SQL JOIN과 공통 조회 조건](#쿼리-관계도)
@@ -8,11 +10,15 @@
 
 ## 물리 ERD
 
-이 절의 선은 모두 MySQL에 선언된 외래 키입니다. 실선은 외래 키 전체가 자식의 PK에 포함되는 식별 관계를, 점선은 비식별 관계를 나타냅니다. 까마귀발은 여러 행이 연결될 수 있음을 나타냅니다.
+- **관계 범위** · MySQL에 선언된 외래 키
+- **실선** · 외래 키의 모든 컬럼이 자식 테이블의 PK에 포함되는 식별 관계
+- **점선** · 비식별 관계
+- **까마귀발** · 여러 행이 연결될 수 있는 쪽
 
 ### carsdb · 차량과 안전도 평가
 
-신차 모델과 제원·트림·기본 품목·선택품목 사이에 외래 키 6개가 있습니다. 참조 대상 신차 모델이나 트림을 삭제하면 이 관계를 통해 연결된 행도 `CASCADE`로 삭제됩니다.
+- **외래 키 6개** · 신차 모델과 제원·트림·기본 품목·선택품목 사이의 관계
+- **삭제 규칙** · 참조 대상 모델이나 트림 삭제 시 연결된 행도 `CASCADE`로 삭제
 
 ```mermaid
 erDiagram
@@ -81,7 +87,9 @@ erDiagram
 
 ### safetydb · 지역과 도로
 
-지역 기준은 `safety_region`의 `(province, district)`입니다. 사고다발지점의 지역 매핑은 `(stat_year, spot_code)`로 연결됩니다. 도로구간 위험도는 `(stat_year, segment_link_id)`로 관리됩니다.
+- **지역 기준** · `safety_region`의 `(province, district)`
+- **사고다발지점 지역 매핑** · `(stat_year, spot_code)`로 연결
+- **도로구간 위험도** · `(stat_year, segment_link_id)`를 기본 키로 사용
 
 ```mermaid
 erDiagram
@@ -155,7 +163,9 @@ erDiagram
 
 ### safetydb · 사고 분류와 집계 기간
 
-사고 분류 참조는 `(category_axis, category_code)` 두 필드를 함께 사용합니다. 같은 두 테이블을 연결하는 역할이 여러 개면 한 선에 역할 이름을 함께 표시했습니다. `safetydb`의 외래 키는 총 22개이며, `ON DELETE NO ACTION`입니다.
+- **사고 분류 참조 키** · `(category_axis, category_code)`
+- **여러 역할을 가진 관계** · 같은 두 테이블을 연결하는 역할 이름을 한 선에 함께 표시
+- **`safetydb` 외래 키 22개** · 삭제 규칙 `ON DELETE NO ACTION`
 
 ```mermaid
 erDiagram
@@ -202,7 +212,8 @@ erDiagram
 
 ### safetydb · 운전자와 사고 환경
 
-운전자 상황은 집계 기간과 성별·운전 경력·시간대·차종별 분류에 연결됩니다. 환경별 집계는 운전자 상황의 `context_id`와 환경 분류를 함께 참조합니다.
+- **운전자 상황** · 집계 기간과 성별·운전 경력·시간대·차종별 분류에 연결
+- **환경별 사고 집계** · 운전자 상황의 `context_id`와 환경 분류를 함께 참조
 
 ```mermaid
 erDiagram
@@ -240,7 +251,9 @@ erDiagram
 
 ## 쿼리 관계도
 
-`database.py`의 **실제 SQL JOIN**을 파란색 화살표로, 화면에서 같은 SQL 파라미터를 여러 조회에 넘기는 곳을 회색 점선으로 표시했습니다. FK가 있는 컬럼도 쿼리가 실제로 조인하면 이 절에 다시 표시됩니다. 화살표는 조회 방향을 나타냅니다.
+- **파란색 화살표** · `database.py`의 실제 SQL `JOIN`과 조회 방향
+- **회색 점선** · 화면에서 여러 조회에 넘기는 공통 SQL 파라미터
+- **외래 키와 중복 표기** · 물리 FK 컬럼을 실제 `JOIN`에 사용하는 관계도 포함
 
 ### 차량 조회
 
@@ -261,7 +274,9 @@ flowchart LR
     linkStyle 3,4,5 stroke:#78818D
 ```
 
-`used`의 제조사·모델 비교는 이름을 키로 사용하는 SQL 관계입니다. `new`의 제원과 트림 조회는 물리 FK의 컬럼을 사용합니다. 상세 조회는 트림·기본 품목·선택품목을 모델 ID로 각각 읽고, 차량 화면에서 `trim_pk`로 묶어 표시합니다. [DB 조회 코드](../database.py) · [차량 상세 구현](../vehicles.py)
+- **`used`** · 제조사명·모델명을 키로 중고차 매물과 기준 차량 연결. [DB 조회 코드](../database.py)
+- **`new`** · 물리 FK의 컬럼으로 신차 모델과 제원·트림 연결
+- **신차 상세** · 모델 ID로 트림·기본 품목·선택품목을 각각 조회한 뒤, 화면에서 `trim_pk`로 묶어 표시. [차량 상세 구현](../vehicles.py)
 
 ### 교통안전 조회
 
@@ -293,11 +308,13 @@ flowchart LR
 | `local_district_accident_stats` | `(category_axis, category_code)`로 사고 분류 `JOIN` |
 | `national_accident_cross_stats` | `(category_axis_a, category_code_a)`, `(category_axis_b, category_code_b)`로 사고 분류를 각각 `JOIN` |
 | `province_period_accident_stats` | `period_id`로 집계 기간을, `(province_axis, province_code)`로 시도 분류를 `JOIN` |
-| `novice_accident_patterns` | `period_id`로 집계 기간을, `context_id`로 운전자 상황과 환경별 집계를 `JOIN`합니다. 성별·시간대·차종·환경은 각각의 축·코드 쌍으로 사고 분류를 `JOIN`합니다. 운전 경력과 도로 형태 여부는 `WHERE`에서 필터링합니다. |
+| `novice_accident_patterns` | `period_id`로 집계 기간, `context_id`로 환경별 집계 `JOIN`<br/>성별·시간대·차종·환경의 축·코드 쌍으로 사고 분류 `JOIN`<br/>운전 경력과 도로 형태 여부는 `WHERE`로 필터링 |
 
 #### 시군구 선택과 연도 조회
 
-`traffic_regions`가 `safety_region`에서 시군구 선택지를 가져옵니다. `local_traffic_years`는 선택한 시도·시군구를 한 행짜리 `region` CTE로 만들고, 아래 여섯 테이블과 각각 `JOIN`하여 가능한 연도를 `UNION`으로 합칩니다.
+- **`traffic_regions`** · `safety_region`에서 시도·시군구 선택지 조회
+- **`local_traffic_years`** · 선택한 시도·시군구로 한 행짜리 `region` CTE 구성
+- **조회 가능한 연도** · `region` CTE를 아래 여섯 테이블과 각각 `JOIN`한 뒤 연도 결과를 `UNION`으로 통합
 
 ```mermaid
 flowchart LR
@@ -312,11 +329,15 @@ flowchart LR
     linkStyle 1 stroke:#3268AA,stroke-width:2px
 ```
 
-`local_injury_trend`의 `traffic_accidents_annual_by_severity`는 현재 DB에 없습니다. 중상·경상 통계가 없으면 `local_annual_injury_totals`가 `traffic_accidents_by_hour`의 부상자 수를 연도별로 합산합니다. `road_risk_years`와 `road_risk_ranking`은 `road_segment_safety_risk` 한 테이블에서 연도 목록과 상위 100개 도로구간을 각각 조회합니다. [DB 조회 코드](../database.py) · [교통안전 화면 구현](../traffic_safety.py)
+- **연간 중상·경상 추이** · `local_injury_trend`의 `traffic_accidents_annual_by_severity`는 확인 시점 DB에 미구성. [DB 조회 코드](../database.py)
+- **연간 부상 집계 대체** · 중상·경상 통계가 없을 때 `local_annual_injury_totals`로 `traffic_accidents_by_hour`의 부상자 수를 연도별로 합산. [교통안전 화면 구현](../traffic_safety.py)
+- **도로구간 위험도** · `road_segment_safety_risk`에서 `road_risk_years`로 연도 목록, `road_risk_ranking`으로 위험도 상위 100개 구간 조회
 
 ## 차량명 매칭
 
-안전도 평가와 차량의 연결은 조회 결과를 가져온 뒤 Python에서 제조사·모델·세대 표기를 비교해 만듭니다. KNCAP은 판매 중인 신차 모델과 중고차 매물 후보를 찾고, IIHS는 연결된 신차 상세와 신차·중고차·연비 상세의 수상 이력에 사용됩니다. [차량 매칭 코드](../vehicle_safety.py) · [차량 상세 구현](../vehicles.py)
+- **매칭 기준** · SQL 조회 후 Python에서 제조사·모델·세대 표기를 비교해 평가와 차량 연결. [차량 매칭 코드](../vehicle_safety.py)
+- **KNCAP** · 판매 중인 신차 모델과 중고차 매물 후보 조회
+- **IIHS** · 연결된 신차 상세로 이동하고, 신차·중고차·연비 상세에서 수상 이력 표시. [차량 상세 구현](../vehicles.py)
 
 ```mermaid
 flowchart LR
