@@ -229,13 +229,14 @@ FAQ 화면은 저장소의 CSV를 직접 읽습니다. [FAQ 데이터 로딩](bu
 
 앱 조회에 사용하는 MySQL 테이블은 총 26개와 외래 키 총 28개입니다. Mermaid 문서에 MySQL 외래 키, `database.py`의 SQL JOIN과 공통 조회 조건, IIHS·KNCAP의 Python 차량명 매칭을 각각 그렸습니다. [DB ERD 및 쿼리 관계도](buy_car_project/docs/db-erd.md)
 
+**DB ERD**
+[![carsdb erd](docs/erd/carsdb.png)
+[![safetydb erd](docs/erd/safetydb.png)
+
 **carsdb · 차량과 안전도 평가**
-[carsdb erd](docs/erd/carsdb.png)
-[safetydb erd](docs/erd/safetydb.png)
 [![신차 모델과 제원, 트림, 기본 품목, 선택품목의 외래 키 관계](docs/erd/carsdb-vehicle-erd.png)](docs/erd/carsdb-vehicle-erd.png)
 
 **safetydb · 지역과 도로**
-
 [![시군구별 사고, 사고다발지점, 교통안전지수와 도로구간 위험도 테이블](docs/erd/safetydb-region-road-erd.png)](docs/erd/safetydb-region-road-erd.png)
 
 `sql/schema.sql`과 VS Code ERD Editor용 `sql/schema.erd.json`은 기존 테이블 13개와 외래 키 9개의 스키마 기록입니다. 아래 표는 그 스키마에 포함된 외래 키를 요약합니다. [MySQL 스키마](buy_car_project/sql/schema.sql) · [ERD Editor 파일](buy_car_project/sql/schema.erd.json)
