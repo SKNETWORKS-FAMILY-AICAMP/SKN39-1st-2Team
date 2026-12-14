@@ -1,25 +1,56 @@
 # 🚗 차사차사
 
-**SKN 39기 2팀 1차 프로젝트**
-
-차사차사는 신차 제원과 중고차 매물을 검색하고, 공시 연비·전비, IIHS·KNCAP 차량 안전 평가, 자동차보험 참조 순보험료, 지역별 교통안전 정보를 함께 살펴보는 Streamlit 자동차 구매 가이드입니다.
+**SKN FAMILY AI CAMP 39기 2팀 1차 프로젝트**
+- 다양한 조건 하에서 차량을 검색 및 비교하고, 차량과 도로의 안전 정보까지 살펴볼 수 있는 자동차 구매 가이드
 
 ## 🎥 시연 영상
 
-**"추가 예정"**
+[배포 웹앱](https://chasachasa.fly.dev/)에서 실제 데이터를 조회하는 화면을 담았습니다.
+
+### 홈 왼쪽 · 차사고는 싶고...
+
+| 페이지 | 시연 영상 |
+| --- | --- |
+| 신차 구매 정보 | 아이오닉 5 검색부터 신차 제원 확인까지 ([GIF](docs/demo/guide/01-new-search-specs.gif) · [MP4](docs/demo/guide/01-new-search-specs.mp4))<br>신차 트림 가격과 선택품목 확인 ([GIF](docs/demo/guide/02-new-trim-options.gif) · [MP4](docs/demo/guide/02-new-trim-options.mp4)) |
+| 중고차 매물 검색 | 중고차를 예산과 주행거리로 좁히기 ([GIF](docs/demo/guide/03-used-filter.gif) · [MP4](docs/demo/guide/03-used-filter.mp4))<br>중고차 매물 상세와 판매 원문 링크 ([GIF](docs/demo/guide/04-used-listing.gif) · [MP4](docs/demo/guide/04-used-listing.mp4)) |
+| 안전한 차 찾기 | IIHS 수상 차량을 찾고 연결 신차 열기 ([GIF](docs/demo/guide/05-safety-iihs.gif) · [MP4](docs/demo/guide/05-safety-iihs.mp4))<br>KNCAP 평가 점수와 연결 매물 확인 ([GIF](docs/demo/guide/06-safety-kncap.gif) · [MP4](docs/demo/guide/06-safety-kncap.mp4)) |
+| 연비·전비 비교 | 쏘렌토의 복합·도심·고속도로 연비 비교 ([GIF](docs/demo/guide/07-efficiency-fuel.gif) · [MP4](docs/demo/guide/07-efficiency-fuel.mp4))<br>전기차 전비와 1회 충전 주행거리 확인 ([GIF](docs/demo/guide/08-efficiency-electric.gif) · [MP4](docs/demo/guide/08-efficiency-electric.mp4)) |
+| 자동차 보험등급 | 아반떼 모델별 자동차 보험등급 조회 ([GIF](docs/demo/guide/09-insurance-grade.gif) · [MP4](docs/demo/guide/09-insurance-grade.mp4))<br>연간 참조 순보험료와 담보별 금액 확인 ([GIF](docs/demo/guide/10-insurance-premium.gif) · [MP4](docs/demo/guide/10-insurance-premium.mp4)) |
+
+### 홈 오른쪽 · 차사고는 싫고...
+
+| 페이지 | 시연 영상 |
+| --- | --- |
+| 우리 동네 교통안전 | 마포구 연도별 사고와 부상자 추이 확인 ([GIF](docs/demo/guide/11-local-trends.gif) · [MP4](docs/demo/guide/11-local-trends.mp4))<br>도로 형태와 가해 차종별 사고 비교 ([GIF](docs/demo/guide/12-local-breakdowns.gif) · [MP4](docs/demo/guide/12-local-breakdowns.mp4))<br>사고다발지점과 지역 교통안전 등급 확인 ([GIF](docs/demo/guide/13-local-map-index.gif) · [MP4](docs/demo/guide/13-local-map-index.mp4)) |
+| 초보운전자 사고 패턴 | 초보운전자 사고를 성별과 시간대별로 조회 ([GIF](docs/demo/guide/14-novice-filters.gif) · [MP4](docs/demo/guide/14-novice-filters.mp4))<br>전국 사고 교차 통계를 히트맵으로 비교 ([GIF](docs/demo/guide/15-novice-heatmap.gif) · [MP4](docs/demo/guide/15-novice-heatmap.mp4)) |
+| 위험도가 높은 도로구간 | 연도별 위험도 상위 도로구간 조회 ([GIF](docs/demo/guide/16-roads-year-map.gif) · [MP4](docs/demo/guide/16-roads-year-map.mp4))<br>위험도로 구간별 사고 건수와 지도 확대 ([GIF](docs/demo/guide/17-roads-segment-detail.gif) · [MP4](docs/demo/guide/17-roads-segment-detail.mp4)) |
+| 사고다발지역과 시도별 중대사고 | 전국 지도에서 서울 종로 사고다발지점 찾기 ([GIF](docs/demo/guide/18-hotspots-map.gif) · [MP4](docs/demo/guide/18-hotspots-map.mp4))<br>사고다발지점 표·상세·그래프 확인 ([GIF](docs/demo/guide/19-hotspots-table-chart.gif) · [MP4](docs/demo/guide/19-hotspots-table-chart.mp4))<br>시도별 중대사고 누적 건수 비교 ([GIF](docs/demo/guide/20-hotspots-serious-accidents.gif) · [MP4](docs/demo/guide/20-hotspots-serious-accidents.mp4)) |
+| 교통안전지수 | 보행자 교통안전지수를 지도에서 조회 ([GIF](docs/demo/guide/21-index-map.gif) · [MP4](docs/demo/guide/21-index-map.mp4))<br>교통안전지수 점수표와 시군구 상세 보기 ([GIF](docs/demo/guide/22-index-table.gif) · [MP4](docs/demo/guide/22-index-table.mp4))<br>서울 시군구의 교통안전 점수 비교 ([GIF](docs/demo/guide/23-index-chart.gif) · [MP4](docs/demo/guide/23-index-chart.mp4)) |
+
+### 직접 둘러보기
+
+| 페이지 | 시연 영상 |
+| --- | --- |
+| 직접 둘러보기 | 직접 둘러보기에서 전기차를 바로 검색 ([GIF](docs/demo/guide/24-browse-electric.gif) · [MP4](docs/demo/guide/24-browse-electric.mp4))<br>직접 둘러보기에서 교통안전 메뉴 열기 ([GIF](docs/demo/guide/25-browse-traffic.gif) · [MP4](docs/demo/guide/25-browse-traffic.mp4)) |
+
+### FAQ
+
+| 페이지 | 시연 영상 |
+| --- | --- |
+| 자주 묻는 질문 | 자동차 질문 검색과 답변 확인 ([GIF](docs/demo/guide/26-faq-search-answer.gif) · [MP4](docs/demo/guide/26-faq-search-answer.mp4))<br>공공기관 차량 구매 팁과 출처 확인 ([GIF](docs/demo/guide/27-faq-buying-tips.gif) · [MP4](docs/demo/guide/27-faq-buying-tips.mp4)) |
+
 
 ## 👥 팀 소개
 
 | 이름 | 역할 | GitHub |
 | --- | --- | --- |
-|   |   |   |
-|   |   |   |
-|   |   |   |
-|   |   |   |
+| 박성훈 (Team Leader) | DB 구축 전반, 프로젝트 진행 감독, 신차 데이터 수집 및 테이블 구축  | https://github.com/4779conan  |
+| 조영남 | 도로 안전 관련 데이터 수집 및 테이블 구축  | https://github.com/zerobbangboy  |
+| 이은조  | 차량 구매 팁 및 FAQ 자료 수집  | https://github.com/2eunjo  |
+| 김진원  | 차량 안전평가 관련 데이터 수집 및 테이블 구축  | https://github.com/ueneew92-sys  |
+| 최정호  | 중고차 관련 데이터 수집, streamlit ui 설계 및 웹앱 배포  | https://github.com/yd9875  |
 
 ## 📌 프로젝트 개요
-
-차량 구매를 준비할 때 가격과 제원은 제조사별로, 매물은 유통 사이트별로, 안전등급과 교통안전 통계는 평가 기관별로 찾아봐야 합니다. 이 프로젝트는 구매 후보를 고르고, 유지비와 안전 정보를 함께 검토할 수 있도록 검색 화면을 구성했습니다.
 
 - **차량 후보 고르기** · 신차, 중고차, 전기차를 제조사·모델·차종으로 검색하고 매물은 예산과 주행거리로 좁힙니다.
 - **비교 기준 확인하기** · 차량별 공시 효율, IIHS 수상 이력, KNCAP 평가 결과, 차량모델 보험등급을 비교합니다. 각 자료는 평가 연식, 단위, 조사 조건과 함께 확인할 수 있습니다.
@@ -29,16 +60,16 @@
 
 | 화면 | 사용 방법 | 확인할 수 있는 정보 |
 | --- | --- | --- |
-| 홈 | 차량 구매와 교통안전 중 원하는 항목으로 이동합니다. | 상단 차사차사 로고로 어느 화면에서든 홈으로 돌아올 수 있습니다. |
+| 홈 | **차사고는 싶고...**에서 차량 구매 정보를, **차사고는 싫고...**에서 교통안전 정보를 엽니다. | 두 메뉴에서 각각 다섯 화면으로 이동할 수 있습니다. 상단 로고를 누르면 홈으로 돌아갑니다. |
 | 신차 구매 정보 | 제조사·모델·차종으로 검색하고 결과에서 **View**를 선택합니다. | 모델의 최저 트림 가격, 차량 제원, 트림별 가격과 기본·선택 품목을 확인합니다. 판매 종료 모델도 선택해 볼 수 있습니다. 카탈로그 테이블이 없으면 출시연도별 공시 차량을 표시합니다. |
 | 중고차 매물 검색 | 키워드와 제조사·모델·차종·연료를 선택하고, 최대 가격과 주행거리를 입력합니다. | 연식, 표시가격, 주행거리, 매매지역, 상세 매물 링크를 확인합니다. 가격과 판매 정보는 수집 시점 기준입니다. |
 | 안전한 차 찾기 · IIHS | **IIHS**를 선택하고 브랜드와 차종으로 수상 차량을 검색합니다. | 평가 연식과 수상 내역, 원문을 확인합니다. 국내 신차 카탈로그와 연결된 항목은 **신차 조회**로 모델 상세를 엽니다. |
-| 안전한 차 찾기 · KNCAP | **KNCAP**을 선택하고 평가 연도·브랜드로 검색합니다. 연결 후보가 있는 행에서 **차량 조회**를 선택합니다. | 종합 등급과 점수, 충돌·외부통행자·사고예방 안전성 점수와 별점, KNCAP 원문을 확인합니다. 연결된 신차와 중고차가 모두 있으면 두 유형을 전환해 봅니다. |
+| 안전한 차 찾기 · KNCAP | **KNCAP**을 선택하고 평가 연도·브랜드로 검색합니다. 결과는 종합 등급과 최신 평가 연도 순으로 표시되며, 등급이 비어 있는 행은 목록 뒤에 표시됩니다. | 종합 등급과 점수, 충돌·외부통행자·사고예방 안전성 점수와 별점, KNCAP 원문을 확인합니다. **차량 조회**에서 연결된 판매 중 신차 모델이나 중고차 매물을 봅니다. 두 유형이 모두 연결되면 화면에서 전환할 수 있습니다. |
 | 연비·전비 비교 | 효율 단위와 연료·동력 방식을 선택하고 복합·도심·고속도로 효율로 정렬합니다. | 공시 효율, 등급, 전기차의 1회 충전 주행거리와 자료에 포함된 연간 에너지비를 확인합니다. |
 | 자동차 보험등급 | 제조사·차종별 모델 등급을 비교한 뒤 차량을 선택하고 차량 보험가입금액, 운전자와 기명피보험자의 나이, 등록 후 경과 연수를 입력합니다. | 조건에 따른 연간 참조 순보험료 합계, 자기차량손해 금액, 담보별 금액을 확인합니다. 실제 견적은 보험사와 가입 조건에 따라 달라집니다. |
-| 우리 동네 교통안전 | 시도·시군구와 연도를 선택합니다. | 시간대·도로 형태·가해 차종·기상 등 사고 통계, 연간 부상 추이, 사고다발지점과 교통안전지수를 확인합니다. |
+| 우리 동네 교통안전 | 시도·시군구와 연도를 선택합니다. | 시간대·도로 형태·가해 차종·기상 등 사고 통계, 연간 부상 추이, 사고다발지점과 교통안전지수를 확인합니다. 중상·경상 집계가 없으면 시간대별 통계에서 합산한 연간 부상자 수를 표시합니다. |
 | 초보운전자 사고 패턴 | 운전 경력 1년 미만 또는 전국 교차 통계를 선택합니다. | 초보운전자의 성별·시간대·차종·도로 형태별 사고 건수와 전국 교차 통계의 히트맵을 확인합니다. |
-| 도로구간 위험도 | 연도를 선택하고 지도 위 도로 구간을 가리킵니다. | 위험도지수 상위 100개 구간의 색상, 순위, 위험도지수, 사고 건수를 확인합니다. |
+| 위험도가 높은 도로구간 | 연도를 선택하고 지도 위 도로구간에 마우스를 올립니다. | 해당 연도의 위험도 상위 100개 구간 중 유효한 도로 선형을 가진 구간을 색상으로 구분합니다. 툴팁에서 순위, 구간 ID, 위험도지수와 사고 건수를 확인합니다. |
 | 사고다발지역과 시도별 중대사고 | 연도와 대상 지역을 좁혀 지도·표·그래프를 전환하고 중대사고 집계 기간을 선택합니다. | 사고다발지점의 위치와 인명 피해, 시도별 중대사고 집계를 확인합니다. |
 | 교통안전지수 | 연도·지역·평가 영역을 선택하고 지도·표·그래프를 전환합니다. | 시군구별 교통안전 점수와 등급을 비교합니다. |
 | 직접 둘러보기 | 자동차 또는 교통사고 현황을 선택합니다. | 자동차는 신차·중고차·전기차·연비·전비를 조회하고, 교통사고 현황은 교통안전 화면 다섯 곳으로 연결됩니다. |
@@ -74,7 +105,8 @@
 | 2026-12-11 | Streamlit 화면과 DB 조회 코드, 교통안전 지도 경계, FAQ·구매 팁 CSV, 중고차 DB 관련 SQL 반영 |
 | 2026-12-12 | 차사차사 로고와 홈 이동, 검색 필터와 상세 보기, FAQ 배치, 교통안전 지도·그래프 개선을 팀 작업 폴더에 반영. MySQL 스키마, ERD 미리보기, 외래 키 추가 SQL 포함 |
 | 2026-12-12 | 안전한 차 찾기에 KNCAP 평가를 추가하고 평가 결과에서 연결된 국내 신차와 중고차 매물을 조회할 수 있도록 팀 작업 폴더에 반영 |
-| 2026-12-13 | 홈의 교통안전 메뉴를 확장하고 시군구 상세 통계, 초보운전자 사고 패턴, 도로구간 위험도 지도, 시도별 중대사고 조회를 추가했습니다. |
+| 2026-12-13 | Fly.io 배포 설정을 추가하고, 홈의 교통안전 메뉴를 시군구 상세 통계·초보운전자 사고·도로구간 위험도·사고다발지역과 시도별 중대사고·교통안전지수로 확장 |
+| 2026-12-14 | 팀 작업 폴더의 README와 화면 이동도, MySQL 외래 키 및 쿼리 관계도 최신화 |
 
 전체 WBS 및 담당자별 일정과 시연 자료는 **"추가 예정"**입니다.
 
@@ -110,7 +142,8 @@ SKN39-1st-2Team/
     │   ├── danawa_used_cars_input.csv      # MySQL 입력용 중고차 데이터
     │   └── traffic_district_boundaries.geojson
     ├── docs/
-    │   ├── ui-architecture.md
+    │   ├── ui-architecture.md            # Mermaid 화면 이동도와 데이터 흐름
+    │   ├── db-erd.md                     # MySQL 외래 키와 SQL 쿼리 관계도
     │   ├── 요구사항.md
     │   ├── ERD.md
     │   └── 화면설계.md
@@ -156,7 +189,7 @@ SKN39-1st-2Team/
 | 자동차 보험등급 | `insurance` | `all_cars.grade`를 조회해 등급을 비교하고, 상세 화면에서 참조 순보험료를 계산합니다. | [insurance.py](buy_car_project/insurance.py) |
 | 우리 동네 교통안전 | `traffic_regions`, `local_*`, `hotspots`, `safety_index` | 시군구와 연도별 사고 통계를 조회합니다. 중상·경상 통계가 비어 있으면 시간대 통계를 연도별로 합산해 부상자 추이를 표시합니다. | [traffic_safety.py](buy_car_project/traffic_safety.py) |
 | 초보운전자 사고 패턴 | `novice_accident_patterns`, `national_accident_cross_stats` | 운전 경력 1년 미만의 사고 건수와 전국 사고 교차 통계를 조회합니다. | [traffic_safety.py](buy_car_project/traffic_safety.py) |
-| 도로구간 위험도 | `road_risk_years`, `road_risk_ranking` | 선택 연도의 상위 100개 도로구간 선형과 위험도지수, 사고 건수를 조회합니다. | [traffic_safety.py](buy_car_project/traffic_safety.py) |
+| 위험도가 높은 도로구간 | `road_risk_years`, `road_risk_ranking` | 선택 연도의 상위 100개 도로구간의 위험도지수·사고 건수·WKT 선형을 조회합니다. 유효한 선형을 EPSG:5179에서 EPSG:4326으로 변환해 지도에 표시합니다. | [traffic_safety.py](buy_car_project/traffic_safety.py) |
 | 사고다발지역과 시도별 중대사고 | `hotspot_years`, `hotspots`, `province_period_accident_stats` | 사고다발지점과 지역 매핑을 `(stat_year, spot_code)`로 연결하고, 기간별 시도 중대사고를 조회합니다. | [traffic_safety.py](buy_car_project/traffic_safety.py) |
 | 교통안전지수 | `safety_index` | 연도별 시군구 점수와 영역별 등급을 조회합니다. | [traffic_safety.py](buy_car_project/traffic_safety.py) |
 
@@ -168,7 +201,9 @@ FAQ 화면은 저장소의 CSV를 직접 읽습니다. [FAQ 데이터 로딩](bu
 
 ### ERD와 외래 키
 
-스키마와 ERD는 `carsdb`와 `safetydb`의 기존 테이블 13개와 외래 키 9개를 담고 있습니다. VS Code의 ERD Editor로 `sql/schema.erd.json`을 열면 참조 컬럼과 차량명 매칭 메모를 확인할 수 있습니다. [MySQL 스키마](buy_car_project/sql/schema.sql) · [ERD 미리보기](buy_car_project/sql/schema.erd.json)
+앱 조회에 사용하는 MySQL 테이블 26개와 외래 키 28개를 2026년 12월 14일에 확인했습니다. Mermaid 문서에 MySQL 외래 키, `database.py`의 SQL JOIN과 공통 조회 조건, IIHS·KNCAP의 Python 차량명 매칭을 각각 그렸습니다. [DB ERD 및 쿼리 관계도](buy_car_project/docs/db-erd.md)
+
+`sql/schema.sql`과 VS Code ERD Editor용 `sql/schema.erd.json`은 기존 테이블 13개와 외래 키 9개의 스키마 기록입니다. 아래 표는 그 스키마에 포함된 외래 키를 요약합니다. [MySQL 스키마](buy_car_project/sql/schema.sql) · [ERD Editor 파일](buy_car_project/sql/schema.erd.json)
 
 | 외래 키가 있는 테이블 | 참조 대상 |
 | --- | --- |
@@ -182,16 +217,18 @@ FAQ 화면은 저장소의 CSV를 직접 읽습니다. [FAQ 데이터 로딩](bu
 KNCAP과 확장 교통안전 화면을 사용하려면 별도로 준비된 MySQL 테이블에 조회 권한이 있어야 합니다. 저장소의 스키마는 다음 조회용 테이블의 정의와 데이터 적재를 포함하지 않습니다. [화면별 SQL 정의](buy_car_project/database.py)
 
 - KNCAP · `carsdb.kncap_official_assessments`
-- 시군구별 사고 · `safetydb.traffic_accidents_by_hour`, `traffic_accidents_annual_by_severity`, `traffic_accidents_by_road_shape`, `safety_road_shape`, `traffic_accidents_by_vehicle_type`, `accident_district_stats`
+- 시군구별 사고 · `safetydb.traffic_accidents_by_hour`, `traffic_accidents_by_road_shape`, `safety_road_shape`, `traffic_accidents_by_vehicle_type`, `accident_district_stats`
 - 전국 및 시도별 사고 · `safetydb.accident_category`, `accident_national_cross_stats`, `accident_province_period_stats`, `dim_period`, `accident_driver_context`, `accident_driver_environment_stats`
 - 도로구간 위험도 · `safetydb.road_segment_safety_risk`
 
+선택 테이블 `safetydb.traffic_accidents_annual_by_severity`에는 연간 중상·경상 집계가 들어갑니다. 테이블이나 지역 집계가 없으면 `traffic_accidents_by_hour`에서 연간 전체 부상자 수를 합산합니다.
+
 ## ⚙️ 로컬 실행
 
-Python 3.13이 설치된 Windows PowerShell에서 실행합니다. 팀 폴더를 이미 열었다면 `buy_car_project`로 이동해 가상환경을 만듭니다.
+이 README는 팀의 `feature/cjh_02` 브랜치를 기준으로 합니다. Python 3.13이 설치된 Windows PowerShell에서 실행합니다. 이 브랜치의 팀 폴더를 이미 열었다면 `buy_car_project`에서 가상환경 생성부터 실행합니다.
 
 ```powershell
-git clone https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN39-1st-2Team.git
+git clone --branch feature/cjh_02 https://github.com/SKNETWORKS-FAMILY-AICAMP/SKN39-1st-2Team.git
 cd SKN39-1st-2Team/buy_car_project
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
@@ -218,7 +255,7 @@ if (-not (Test-Path -LiteralPath '.env')) {
 
 ## Fly.io 배포
 
-팀 설정은 `chasachasa` 앱을 도쿄(`nrt`) 리전에서 실행하며 Streamlit의 `8501`번 포트를 사용합니다. MySQL 연결 정보는 Fly.io 앱의 비밀 환경 변수로 지정합니다. [Fly.io 설정](buy_car_project/fly.toml) · [Dockerfile](buy_car_project/Dockerfile)
+`feature/cjh_02`의 배포 설정은 `chasachasa` 앱을 도쿄(`nrt`) 리전에서 실행하며 Streamlit의 `8501`번 포트와 상태 확인 경로 `/_stcore/health`를 사용합니다. MySQL 연결 정보는 Fly.io 앱의 비밀 환경 변수로 지정합니다. 팀 저장소 루트에서 아래 명령을 실행합니다. [Fly.io 설정](buy_car_project/fly.toml) · [Dockerfile](buy_car_project/Dockerfile)
 
 ```powershell
 cd buy_car_project
@@ -237,10 +274,4 @@ fly deploy --remote-only --ha=false
 | 교통안전지수 지도에 일부 지역이 표시되지 않습니다. | 선택한 연도·지역의 DB 자료와 시군구 경계 파일의 행정구역 이름이 연결되는지 확인합니다. |
 | FAQ 및 구매 팁이 로드되지 않습니다. | `buy_car_project/data/`의 두 CSV와 컬럼 이름을 확인합니다. |
 
-## 📎 발표 및 후속 문서
 
-| 자료 | 상태 |
-| --- | --- |
-| 주요 화면 캡처와 시연 영상 | **"추가 예정"** |
-| 요구사항 명세서와 화면설계 | **"추가 예정"** · [요구사항](buy_car_project/docs/요구사항.md) · [화면설계](buy_car_project/docs/화면설계.md) |
-| 향후 개선 방향 및 팀 회고 | **"추가 예정"** |

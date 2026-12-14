@@ -2,7 +2,7 @@
 
 SET autocommit = 0;
 
--- 중고차 DB 생성
+-- 중고차 DB 생성 (다나와 기준)
 
 create TABLE used_cars_tbl (
     used_idx       int auto_increment NOT NULL,
