@@ -89,6 +89,7 @@
 | 구분 | 기술 및 역할 |
 | --- | --- |
 | 앱 | Python 3.13, Streamlit 1.68.0으로 화면 전환·검색·상세 보기 구성 |
+| 데이터 수집 | selenium, beautifulsoup4를 통한 공개 자료 크롤링 및 스크래핑 |
 | 데이터 처리 | pandas 3.1.2로 검색 결과 정리와 표·차트 집계 |
 | DB | MySQL, PyMySQL 1.1.2로 TLS 조회 연결, python-dotenv 1.2.1로 환경 설정 로딩 |
 | 지도 | PyDeck 0.9.3과 시군구 경계 GeoJSON으로 사고 지점과 안전지수를 표시 Shapely 2.2.0으로 도로 선형 WKT를 읽고 PyProj 3.8.0으로 좌표계를 변환 |
